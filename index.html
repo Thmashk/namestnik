@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наместник провинции</title>
+<meta name="claude:search" content="Браузерная игра в духе древнего мира: игрок — наместник провинции Озёрия в древнем царстве. Восемь решений за пять лет: казна, любовь народа, милость царя и Совет старейшин; живая карта с храмом, стенами города, полями, рекой, караванами и жителями меняется после каждого выбора. После каждого решения рассказывается, как похожий вопрос устроен в современной России. Похоже на исторический симулятор правителя и обучающий квест.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: приключенческая игра о древнем царстве с честной современной начинкой
+   IDEA: глиняная табличка наместника и карта провинции, как в стратегии про древний мир
+   PICTURE: иллюстрированная карта — река, стены города, храм, поля, караваны, жители в туниках
+   COLOUR and TYPE: песок и охра, лазурит #1f4e8c, золото #d9a441, печать-киноварь; Philosopher + Golos Text
+   LAYOUT: заголовок, карта с показателями, табличка решения, мини-игра, свиток правил */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#16130f);--ink:light-dark(#2a1f14,#f1e6d2);--mute:light-dark(#6e5d48,#b9a88f);--lap:light-dark(#1f4e8c,#8db4ff);--lap2:light-dark(#e3ebf6,#1c2638);--gold:#d9a441;--red:light-dark(#b8321f,#ff7a62);--ok:light-dark(#2f7a3a,#7bd38a);--line:light-dark(#e2d3b8,#3a3127);--card:light-dark(#f4ead7,#211b15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Philosopher,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,3.5vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--lap);color:#fff;padding:20px max(5vw,16px) 22px;border-bottom:6px solid var(--gold)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
+.top h1{font-size:clamp(32px,5vw,52px)}
+.top p{margin:0;max-width:56ch;color:#e7eefb}
+</style>
+<header class="top"><div class="wrap">
+  <h1>Наместник провинции</h1>
+  <p>Царь доверил вам провинцию Озёрия на пять лет. Восемь решений — и каждое видно на карте.</p>
+</div></header>
+
+<style>
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:20px;align-items:start}
+@media(max-width:860px){.board{grid-template-columns:minmax(0,1fr)}}
+.mapbox{border-radius:18px;overflow:hidden;border:3px solid var(--gold);position:relative;background:#d9c08a}
+.mapbox svg{display:block;width:100%;height:auto}
+.hint{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(251,246,236,.96);color:#2a1f14;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,.2);transform:translateY(8px);opacity:0;transition:.25s;pointer-events:none}
+.hint.on{transform:none;opacity:1}.hint b{display:block;font-size:15px}
+.lbl{font:700 14px Philosopher,Georgia,serif;fill:#2a1f14;paint-order:stroke;stroke:rgba(251,246,236,.9);stroke-width:3px}
+.hot{cursor:pointer}.hot:hover{filter:brightness(1.08)}
+.sun{animation:pulse 6s ease-in-out infinite;transform-origin:740px 50px}@keyframes pulse{50%{transform:scale(1.08)}}
+.wave{animation:wave 3s ease-in-out infinite}@keyframes wave{50%{transform:translateX(6px)}}
+.smoke{animation:smoke 4s ease-out infinite}@keyframes smoke{from{transform:translateY(0);opacity:.8}to{transform:translateY(-22px);opacity:0}}
+.flood{fill:#3f86c4;opacity:0;transition:opacity 1s}.flood.on{opacity:.8}
+.show{opacity:0;transition:opacity .8s}.show.on{opacity:1}
+.blink{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.25}}
+.side{display:grid;gap:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{font-size:20px;margin-bottom:10px}
+.meter{margin:0 0 12px}
+.meter .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:4px}
+.meter .row b{font-variant-numeric:tabular-nums}
+.bar{height:11px;background:var(--bg);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lap);border-radius:7px;transition:width .5s ease}
+.bar i.low{background:var(--red)}
+.warns{display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap}
+.seal{width:28px;height:28px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute)}
+.seal.on{border:2px solid var(--red);color:#fff;background:var(--red)}
+.dots{display:flex;gap:5px;margin-top:10px}.dots span{flex:1;height:6px;border-radius:3px;background:var(--line)}.dots span.done{background:var(--gold)}
+.year{font-size:14px;color:var(--mute);margin-top:8px}
+</style>
+<main class="band"><div class="wrap">
+ <div class="board">
+  <div class="mapbox" id="mapbox">
+   <svg viewBox="0 0 800 470" role="img" aria-label="Карта провинции Озёрия" id="map">
+    <defs>
+     <g id="hut"><rect x="-1" y="16" width="26" height="5" rx="2" fill="rgba(0,0,0,.15)"/><rect x="0" y="0" width="24" height="18" fill="#ead5a6"/><rect x="-2" y="-3" width="28" height="5" fill="#c99d5c"/><rect x="9" y="8" width="6" height="10" fill="#6b4425"/><rect x="3" y="5" width="4" height="3" fill="#6b4425"/></g>
+     <g id="olive"><ellipse cx="0" cy="13" rx="8" ry="3" fill="rgba(0,0,0,.15)"/><rect x="-1.5" y="4" width="3" height="9" fill="#7a5a36"/><circle cx="0" cy="0" r="8" fill="#8aa064"/><circle cx="3" cy="2" r="4" fill="#71894f"/></g>
+     <g id="palm"><path d="M0 14 Q2 4 0 -6" stroke="#7a5a36" stroke-width="3" fill="none"/><path d="M0 -6 q-10 -2 -14 4 M0 -6 q10 -2 14 4 M0 -6 q-4 -8 -12 -8 M0 -6 q4 -8 12 -8" stroke="#4f8a3c" stroke-width="3" fill="none"/></g>
+     <g id="ox"><ellipse cx="0" cy="0" rx="8" ry="4.5" fill="#8a5a33"/><circle cx="9" cy="-2" r="3" fill="#8a5a33"/><path d="M8 -5 l-2 -3 M10 -5 l2 -3" stroke="#eee" stroke-width="1.4"/></g>
+     <g id="camel"><ellipse cx="0" cy="0" rx="9" ry="5" fill="#c99d5c"/><circle cx="-2" cy="-5" r="4" fill="#c99d5c"/><path d="M8 -1 q4 -8 6 -10" stroke="#c99d5c" stroke-width="3" fill="none"/><path d="M-6 4 v7 M6 4 v7" stroke="#8a6a3c" stroke-width="2"/></g>
+    </defs>
+    <rect width="800" height="470" fill="#d9c08a"/>
+    <path d="M0 300 Q200 250 420 320 T800 290 V470 H0Z" fill="#cdb178"/>
+    <circle class="sun" cx="740" cy="50" r="24" fill="#f5c84c"/>
+    <!-- поля и оливы -->
+    <g class="hot" data-k="farm">
+     <path d="M40 40 L230 30 L250 130 L60 150Z" fill="#e3c45a"/>
+     <path d="M60 60 L238 52 M65 85 L242 76 M70 110 L246 100" stroke="#c7a443" stroke-width="3" fill="none"/>
+     <path d="M60 160 L250 142 L256 205 L70 220Z" fill="#a9b86a"/>
+     <use href="#olive" x="280" y="60"/><use href="#olive" x="310" y="75"/><use href="#olive" x="340" y="58"/><use href="#olive" x="300" y="105"/><use href="#olive" x="335" y="100"/>
+     <use href="#ox" x="120" y="185"/><use href="#ox" x="160" y="195"/><use href="#ox" x="200" y="178"/>
+     <text class="lbl" x="90" y="24">Пшеничные поля и оливы</text>
+    </g>
+    <!-- река и озеро -->
+    <path d="M430 -10 C420 60 470 100 440 160 C410 220 330 230 300 280 C270 330 210 360 150 380 L150 410 C230 390 300 350 330 300 C360 255 440 240 470 170 C500 100 455 50 465 -10Z" fill="#4f93c9"/>
+    <ellipse cx="120" cy="400" rx="115" ry="55" fill="#4f93c9"/>
+    <ellipse class="wave" cx="100" cy="392" rx="60" ry="18" fill="#82b8e0"/>
+    <path class="wave" d="M70 418 l22 0 l-4 6 l-14 0z" fill="#8a5a33"/><path d="M81 418 v-14 l8 10z" fill="#f4ead7"/>
+    <text class="lbl" x="60" y="458">Священное озеро</text>
+    <!-- деревня у реки -->
+    <g class="hot" data-k="village"><use href="#hut" x="345" y="192"/><use href="#hut" x="378" y="210"/><use href="#hut" x="352" y="234"/><use href="#hut" x="250" y="300"/><use href="#hut" x="222" y="318"/><use href="#palm" x="440" y="280"/><text class="lbl" x="415" y="236">Заречье</text></g>
+    <path class="flood" id="flood" d="M320 180 C380 170 430 200 420 250 C400 280 330 270 320 240Z M200 290 C260 280 300 300 290 335 C270 360 210 350 200 320Z"/>
+    <g class="show" id="boats"><path d="M352 224 h26 l-5 8 h-16z" fill="#8a5a33"/><path d="M243 314 h26 l-5 8 h-16z" fill="#8a5a33"/><path d="M364 224 v-12 l8 10z" fill="#f4ead7"/><path d="M255 314 v-12 l8 10z" fill="#f4ead7"/></g>
+    <!-- дорога -->
+    <path d="M0 255 C150 240 260 250 330 270 S520 300 600 280 S740 250 800 250" fill="none" stroke="#b58d55" stroke-width="13" stroke-linecap="round"/>
+    <path d="M0 255 C150 240 260 250 330 270 S520 300 600 280 S740 250 800 250" fill="none" stroke="#d6b47c" stroke-width="5" stroke-linecap="round"/>
+    <g class="show" id="potholes"><ellipse cx="160" cy="246" rx="8" ry="4" fill="#7a5a36"/><ellipse cx="540" cy="292" rx="9" ry="4" fill="#7a5a36"/><ellipse cx="700" cy="262" rx="8" ry="4" fill="#7a5a36"/><text class="lbl" x="490" y="320">дорогу размыло</text></g>
+    <g class="show" id="toll"><rect x="40" y="215" width="12" height="46" fill="#8a5a33"/><rect x="52" y="236" width="48" height="5" fill="#b8321f"/><circle cx="46" cy="210" r="6" fill="#d9a441"/><text class="lbl blink" x="14" y="200">Пошлина!</text></g>
+    <g id="cart"><rect x="-12" y="-8" width="20" height="10" rx="2" fill="#8a5a33"/><circle cx="-4" cy="4" r="5" fill="none" stroke="#5a3a1f" stroke-width="2"/><use href="#ox" x="16" y="-2"/>
+     <animateMotion dur="22s" repeatCount="indefinite" rotate="auto" path="M0 255 C150 240 260 250 330 270 S520 300 600 280 S740 250 800 250"/></g>
+    <g class="show" id="bus"><g><use href="#camel" x="-24" y="0"/><use href="#camel" x="0" y="0"/><use href="#camel" x="24" y="0"/>
+     <animateMotion dur="26s" repeatCount="indefinite" path="M800 248 S740 248 600 278 S520 298 330 268 C260 248 150 238 0 253"/></g></g>
+    <!-- город в стенах -->
+    <rect x="530" y="95" width="255" height="140" rx="14" fill="#e6cf9c" stroke="#b58d55" stroke-width="8"/>
+    <rect x="522" y="88" width="18" height="22" fill="#b58d55"/><rect x="776" y="88" width="18" height="22" fill="#b58d55"/><rect x="522" y="220" width="18" height="22" fill="#b58d55"/><rect x="776" y="220" width="18" height="22" fill="#b58d55"/>
+    <g class="hot" data-k="city"><use href="#hut" x="555" y="190"/><use href="#hut" x="595" y="200"/><use href="#hut" x="740" y="190"/><use href="#hut" x="745" y="120"/><use href="#hut" x="705" y="200"/><text class="lbl" x="560" y="84">Вольный город Озёрск</text></g>
+    <g class="hot" data-k="admin" transform="translate(630 118)"><rect x="-4" y="44" width="80" height="6" fill="rgba(0,0,0,.15)"/><rect x="-4" y="38" width="80" height="8" fill="#f1e4c4"/><rect x="2" y="10" width="68" height="30" fill="#f6ecd4"/><path d="M-6 12 L36 -10 L78 12Z" fill="#1f4e8c"/><path d="M36 -10 L36 -22" stroke="#d9a441" stroke-width="3"/><circle cx="36" cy="-24" r="4" fill="#d9a441"/><g fill="#d8c9a4"><rect x="8" y="12" width="5" height="28"/><rect x="22" y="12" width="5" height="28"/><rect x="45" y="12" width="5" height="28"/><rect x="59" y="12" width="5" height="28"/></g><text class="lbl" x="-8" y="66">Дворец наместника</text></g>
+    <g class="hot" data-k="hospital" transform="translate(560 120)"><rect x="0" y="10" width="44" height="26" fill="#f6ecd4"/><path d="M-4 12 L22 -2 L48 12Z" fill="#b8321f"/><g fill="#d8c9a4"><rect x="6" y="12" width="4" height="24"/><rect x="20" y="12" width="4" height="24"/><rect x="34" y="12" width="4" height="24"/></g></g>
+    <g class="hot" data-k="factory" transform="translate(690 330)"><rect x="0" y="10" width="76" height="30" fill="#c39a66"/><rect x="-2" y="6" width="80" height="6" fill="#9b7448"/><rect x="10" y="20" width="12" height="20" fill="#5a3a1f"/><circle cx="50" cy="26" r="9" fill="#e3743b"/><circle class="smoke" cx="62" cy="0" r="7" fill="#d8d2c4"/><text class="lbl" x="-50" y="62">Кузни и гончарни</text></g>
+    <g class="show" id="school"><g class="hot" data-k="school" transform="translate(520 360)"><rect x="0" y="10" width="86" height="30" fill="#f6ecd4"/><path d="M-4 12 L43 -8 L90 12Z" fill="#2f7a3a"/><rect x="30" y="18" width="26" height="14" fill="#e3c45a"/><path d="M33 22 h20 M33 27 h16" stroke="#7a5a36" stroke-width="1.5"/><text class="lbl" x="2" y="60">Школа писцов</text></g></g>
+    <g class="show" id="stadium"><g class="hot" data-k="stadium" transform="translate(430 395)"><path d="M0 40 A46 34 0 0 1 92 40Z" fill="#e6cf9c" stroke="#b58d55" stroke-width="3"/><path d="M14 40 A32 22 0 0 1 78 40Z" fill="#d6b47c"/><text class="lbl" x="4" y="62">Амфитеатр</text></g></g>
+    <use href="#palm" x="500" y="40"/><use href="#palm" x="30" y="300"/><use href="#palm" x="260" y="420"/><use href="#olive" x="430" y="360"/><use href="#palm" x="780" y="420"/>
+    <g id="people" transform="translate(560 262)"></g>
+   </svg>
+   <div class="hint" id="hint"></div>
+  </div>
+  <aside class="side">
+   <div class="panel" aria-label="Показатели провинции"><h2>Табличка наместника</h2><div id="meters"></div>
+    <div class="warns">Царский гнев: <span class="seal" id="w1">1</span><span class="seal" id="w2">2</span></div>
+    <div class="year" id="year"></div><div class="dots" id="dots"></div></div>
+   <div class="panel"><h2>Нажмите на карту</h2><p style="margin:0;font-size:14px;color:var(--mute)">Поля, деревня, дворец, кузни — у каждого места своя история. Жители на площади радуются или грустят вместе с вами.</p></div>
+  </aside>
+ </div>
+</div></main>
+
+<style>
+.card{background:var(--bg);border:3px solid var(--gold);border-radius:18px;padding:clamp(18px,3vw,32px);position:relative}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--lap);background:var(--lap2);border-radius:20px;padding:3px 12px;margin-bottom:10px}
+.card h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:10px}
+.card p.lead{font-size:17px;max-width:64ch;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.opt{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:44px;font-size:16px;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--lap);transform:translateY(-2px)}
+.verdict{margin-top:14px;border-radius:12px;padding:16px 18px;background:var(--card);border-left:6px solid var(--ok)}
+.verdict.bad{border-left-color:var(--red)}
+.verdict h3{font-size:22px;margin-bottom:6px}
+.verdict p{font-size:16px;margin:0 0 8px;max-width:70ch}
+.today{font-size:15px;background:var(--lap2);border-radius:10px;padding:10px 12px;margin-top:10px}
+.today b{color:var(--lap)}
+.fx{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fx span{font-size:13px;font-weight:600;border-radius:14px;padding:2px 10px;background:var(--lap2);color:var(--lap);white-space:nowrap}
+.fx span.neg{background:light-dark(#f9e1dc,#3a1c15);color:var(--red)}
+.stamp{position:absolute;top:18px;right:18px;transform:rotate(-8deg);border:3px solid var(--red);color:var(--red);font:700 16px Philosopher,serif;padding:4px 10px;border-radius:6px}
+.stamp.okst{border-color:var(--ok);color:var(--ok)}
+@media(max-width:600px){.stamp{position:static;display:inline-block;margin-bottom:10px}}
+.next{margin-top:16px;background:var(--lap);color:#fff;border:0;border-radius:10px;padding:12px 22px;min-height:44px;font-weight:600}
+.end ul{padding-left:20px;margin:8px 0 0}
+.score{font:700 clamp(44px,6vw,68px)/1 Philosopher,serif;color:var(--lap)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="card" id="card" aria-live="polite"></div></div></section>
+
+<style>
+.quiz{background:var(--card)}
+.quiz h2,.ref h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:10px}
+.sub{max-width:66ch;margin:0 0 20px;color:var(--mute)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.qi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.qi p{margin:0 0 10px;font-weight:500}
+.qb{display:flex;gap:6px;flex-wrap:wrap}
+.qb button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-size:14px}
+.qb button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.qb button.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.qi small{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+.qscore{margin-top:14px;font-weight:600}
+</style>
+<section class="band quiz"><div class="wrap">
+  <h2>А как сегодня? Мини-игра «Чей это вопрос?»</h2>
+  <p class="sub">В современной России Конституция делит вопросы на те, что решает только федеральный центр, и те, что центр решает вместе с регионами. Всё остальное регионы решают сами. Угадайте, куда попадает каждый вопрос.</p>
+  <div class="qgrid" id="quiz"></div>
+  <div class="qscore" id="qscore"></div>
+</div></section>
+
+<style>
+.ref .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.ref .box{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.ref .box h3{font-size:20px;margin-bottom:6px;color:var(--lap)}
+.ref .box p{margin:0;font-size:15px}
+details{margin-top:22px;font-size:14px;color:var(--mute)}details a{color:var(--lap)}details li{margin:3px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+</style>
+<section class="band ref"><div class="wrap">
+  <h2>Свиток мудрости: тогда и сейчас</h2>
+  <p class="sub">Царство в игре придумано, но его правила списаны с того, как устроена власть в регионах современной России.</p>
+  <div class="cols">
+    <div class="box"><h3>Одно царство — один рынок</h3><p>Провинция не ставит пошлин на товары из соседних провинций. Сегодня так же: Конституция запрещает регионам вводить сборы и другие барьеры для товаров, услуг и денег из других регионов.</p></div>
+    <div class="box"><h3>Три вида царского серебра</h3><p>Сегодня центр помогает регионам тремя способами. Дотация — трать на что нужно. Субсидия — на конкретную цель, регион добавляет своё. Субвенция — на дела, которые центр поручил региону.</p></div>
+    <div class="box"><h3>Монету чеканит только царь</h3><p>Сегодня выпуск денег и валютное регулирование — дело только федерации. Своей валюты у региона быть не может.</p></div>
+    <div class="box"><h3>Вольный город сам выбирает старейшину</h3><p>Сегодня местное самоуправление самостоятельно: губернатор не может уволить избранного мэра своим распоряжением, но они работают вместе в единой системе власти.</p></div>
+    <div class="box"><h3>Бедствие и особое положение</h3><p>Сегодня режим чрезвычайной ситуации на своей территории вводят власти региона. А чрезвычайное положение с ограничением прав граждан вводится только на федеральном уровне.</p></div>
+    <div class="box"><h3>Решение суда обязательно</h3><p>Сегодня, если суд отменил закон региона, власти обязаны его исправить. За бездействие губернатор получает официальное предупреждение, а затем может лишиться должности.</p></div>
+  </div>
+  <details><summary>Источники для преподавателя</summary><ol>
+    <li><a href="https://www.zakonrf.info/konstitucia/72/">Конституция Российской Федерации</a></li>
+    <li><a href="https://www.consultant.ru/document/cons_doc_LAW_538034/">Закон «Об общих принципах организации публичной власти в субъектах Российской Федерации»</a></li>
+    <li><a href="https://www.zakonrf.info/doc-37083274/gl3-st29/">Тот же закон: меры ответственности главы региона</a></li>
+    <li><a href="https://rulaws.ru/bk/Chast-vtoraya/Razdel-IV/Glava-16/Statya-129/">Бюджетный кодекс: межбюджетные трансферты</a></li>
+  </ol><p>Царство, провинция, события и числа на шкалах придуманы для игры. Пояснения «Как сегодня» — по действующим законам России.</p></details>
+</div></section>
+
+<script>
+{
+const S={budget:55,people:55,pres:60,parl:60,warns:0,step:0,log:[],f:{}};
+const NAMES={budget:'Казна',people:'Любовь народа',pres:'Милость царя',parl:'Совет старейшин'};
+const SC=[
+{tag:'Год 1 · Казна',t:'Казна пуста',d:'Медь и камень подорожали, а храм-лечебница ждёт ремонта. Казначей разводит руками.',o:[
+ {a:'Взять пошлину с купцов из соседних провинций',ok:false,fx:{budget:10,people:-5,pres:-15},warn:true,set:{toll:1},v:'Царь в гневе',law:'Царский закон: всё царство — единый рынок, провинции не ставят застав друг против друга. Купцы пожаловались в столицу.',now:'Конституция запрещает регионам вводить пошлины, сборы и другие препятствия для товаров, услуг и денег из других регионов.'},
+ {a:'Просить у царя серебра без всяких условий',ok:true,fx:{budget:12,pres:-2},v:'Мудро',law:'Царь дал серебро и не сказал, на что его тратить. Но провинция теперь сильнее зависит от столицы.',now:'Это дотация: деньги из федерального бюджета, которые регион тратит по своему усмотрению.'},
+ {a:'Не чинить дороги в этом году',ok:true,fx:{budget:8,people:-10},set:{pot:1},v:'По закону, но народ ропщет',law:'Тратить казну провинции — право наместника. Только дожди размыли дорогу, и купцы ругаются.',now:'Регион сам распределяет расходы своего бюджета, а утверждают бюджет депутаты.'}]},
+{tag:'Год 1 · Учение',t:'Царь хочет школу писцов',d:'Царский казначей пришлёт серебро на школу писцов, если провинция добавит своё.',o:[
+ {a:'Согласиться и добавить своё серебро',ok:true,fx:{budget:-8,people:12,pres:5},set:{school:1},v:'Мудро',law:'Серебро пришло на одну цель, провинция вложила свою долю. Школа построена — у реки уже сидят ученики с табличками.',now:'Это субсидия: целевые деньги центра, к которым регион добавляет свои. Образование — общая забота федерации и регионов.'},
+ {a:'Отказаться: самим не хватает',ok:true,fx:{people:-8,pres:-3},v:'По закону, но жаль',law:'Отказаться можно, наказания нет. Но школы не будет, и царь запомнит.',now:'Регион вправе отказаться от субсидии, но за образование он отвечает вместе с центром.'}]},
+{tag:'Год 2 · Милосердие',t:'Серебро для сирот или амфитеатр?',d:'Царь прислал серебро на содержание вдов и сирот. Устроители игр просят взять часть на амфитеатр — «потом вернём».',o:[
+ {a:'Построить амфитеатр на сиротское серебро',ok:false,fx:{people:4,pres:-15,budget:-4},warn:true,set:{stadium:1},v:'Царь в гневе',law:'Это серебро царь дал на своё поручение, а не на развлечения. Растрата царских денег — тяжкий проступок.',now:'Это субвенция: деньги на дела, которые центр поручил региону. Тратить их на другое — нецелевое использование, за него наказывают.'},
+ {a:'Раздать сиротам, амфитеатр строить позже из своей казны',ok:true,fx:{people:6,pres:4},v:'Мудро',law:'Царское поручение исполнено. Амфитеатр подождёт до следующего урожая.',now:'Субвенцию тратят строго по назначению, а свои стройки регион планирует отдельно.'}]},
+{tag:'Год 2 · Монета',t:'Старейшины хотят свою монету',d:'Совет старейшин предлагает чеканить в провинции свою монету — «озёрный обол», чтобы серебро не уплывало в столицу.',o:[
+ {a:'Начать чеканку обола',ok:false,fx:{parl:5,pres:-15},warn:true,v:'Царь в гневе',law:'Чеканить монету вправе только царь. Самовольная чеканка — посягательство на царскую власть.',now:'Выпуск денег и валютное регулирование — дело только федерации. Своей валюты у региона быть не может.'},
+ {a:'Отказать и устроить ярмарку для купеческих караванов',ok:true,fx:{parl:-2,people:5,budget:-3},set:{bus:1},v:'Мудро',law:'Ярмарка — своё дело провинции. В Озёрию потянулись караваны верблюдов.',now:'Вопросы, которые Конституция не отдала центру, регион решает сам — например, программы для туристов.'}]},
+{tag:'Год 3 · Суд',t:'Царские судьи отменили ваш указ',d:'Судьи решили, что ваш указ о раздаче земель противоречит царскому закону.',o:[
+ {a:'Исправить указ за две луны',ok:true,fx:{pres:5,parl:3},v:'Мудро',law:'Наместник подчиняется суду. Царь доволен порядком в провинции.',now:'Решение суда обязательно: власти региона должны исправить отменённый закон в установленный срок.'},
+ {a:'Ничего не менять: указ хороший',ok:false,fx:{pres:-12,people:2},warn:true,v:'Царь в гневе',law:'Наместник поставил себя выше суда. Из столицы пришло суровое предупреждение.',now:'Если губернатор не исполняет решение суда, он получает официальное предупреждение, а затем может лишиться должности.'}]},
+{tag:'Год 3 · Вольный город',t:'Спор со старейшиной Озёрска',d:'Жители вольного города сами выбрали своего старейшину. Теперь он открыто спорит с наместником.',o:[
+ {a:'Изгнать старейшину своим указом',ok:false,fx:{pres:-10,people:-8},warn:true,v:'Царь в гневе',law:'Вольный город сам выбирает старейшину, наместник ему не господин. Горожане оскорблены.',now:'Местное самоуправление самостоятельно: губернатор не может уволить избранного мэра своим распоряжением.'},
+ {a:'Позвать старейшину на пир и договориться',ok:true,fx:{people:6,parl:3},v:'Мудро',law:'Город и провинция — одна держава, и лучше им работать вместе.',now:'Местное самоуправление и госвласть входят в единую систему публичной власти и решают общие задачи вместе.'},
+ {a:'Пожаловаться царским ревизорам',ok:true,fx:{pres:2,people:-2},v:'По закону',law:'Проверять, честно ли правят, — дело ревизоров. Жалоба законна, но ссора на виду у всего города.',now:'Проверять законность действий властей — задача прокуратуры.'}]},
+{tag:'Год 4 · Стихия',t:'Река вышла из берегов',d:'Разлив затопил Заречье. Посмотрите на карту — людям нужна помощь.',flood:1,o:[
+ {a:'Объявить бедствие в провинции и послать лодки',ok:true,fx:{people:12,budget:-8,pres:6},set:{boats:1},v:'Мудро',law:'Спасать людей на своей земле — первейший долг наместника. Лодки вывезли жителей, вода отступает.',now:'Режим чрезвычайной ситуации на своей территории вводят власти региона.'},
+ {a:'Объявить по всей провинции военное положение и запретить собрания',ok:false,fx:{pres:-12,people:2},warn:true,set:{flood:1},v:'Превышение власти',law:'Такой строгий порядок с запретами для всех вправе вводить только царь.',now:'Чрезвычайное положение с ограничением прав граждан вводится только на федеральном уровне — это не то же самое, что режим ЧС.'},
+ {a:'Подождать, река сама успокоится',ok:true,fx:{people:-20,pres:-8},set:{flood:1},v:'Закон не нарушен, но позор',law:'Деревня под водой, люди сидят на крышах.',now:'Борьба со стихийными бедствиями — общая обязанность федерации и регионов.'}]},
+{tag:'Год 5 · Совет',t:'Старейшины не утверждают казну',d:'Совет старейшин отказывается утверждать расходы на год и грозит пожаловаться царю.',o:[
+ {a:'Уступить и учесть просьбы старейшин',ok:true,fx:{parl:15,budget:-5},v:'Мудро',law:'Казну провинции утверждает Совет. Договориться — часть работы наместника.',now:'Бюджет региона принимает его законодательное собрание, и переговоры с депутатами — обычная практика.'},
+ {a:'Разогнать Совет',ok:false,fx:{parl:-25,pres:-10},warn:true,v:'Царь в гневе',law:'Распускать Совет из-за спора о деньгах наместник не вправе.',now:'Досрочно распустить региональный парламент можно только по основаниям, прямо названным в федеральном законе; спор о бюджете к ним не относится.'},
+ {a:'Не обращать внимания на старейшин',ok:true,fx:{parl:-25},v:'Рискованно',law:'Обиженные старейшины пишут жалобу в столицу.',now:'Если депутаты выразят губернатору недоверие, это может стоить ему должности.'}]}
+];
+const HINT={farm:['Поля и оливковые рощи','Пшеница, оливки и волы — главное богатство провинции.'],village:['Деревня Заречье','Стоит у самой реки — в разлив её затопит первой.'],city:['Вольный город Озёрск','Горожане сами выбирают своего старейшину. Наместник ему не господин.'],admin:['Дворец наместника','Отсюда вы правите провинцией от имени царя.'],hospital:['Храм-лечебница','Здесь лечат больных и пострадавших от разлива.'],factory:['Кузни и гончарни','Мастера платят подати — главный доход казны.'],school:['Школа писцов','Построена на царское серебро и деньги провинции.'],stadium:['Амфитеатр','Построен на сиротское серебро. Красиво, но позорно.']};
+const card=document.getElementById('card'),hint=document.getElementById('hint');
+const clamp=v=>Math.max(0,Math.min(100,v));
+document.querySelectorAll('.hot').forEach(g=>g.addEventListener('click',e=>{e.stopPropagation();const h=HINT[g.dataset.k];if(!h)return;hint.innerHTML=`<b>${h[0]}</b>${h[1]}`;hint.classList.add('on');clearTimeout(hint._t);hint._t=setTimeout(()=>hint.classList.remove('on'),4500)}));
+function drawMap(){
+  const f=S.f,on=(id,v)=>document.getElementById(id).classList.toggle('on',!!v);
+  on('school',f.school);on('stadium',f.stadium);on('toll',f.toll);on('potholes',f.pot);on('bus',f.bus);on('boats',f.boats);on('flood',f.flood);
+  const n=Math.max(2,Math.round(S.people/9)),mood=S.people>=60?'#2f7a3a':S.people>=35?'#d9a441':'#b8321f';
+  let p='';for(let i=0;i<n;i++){const x=(i%6)*14,y=Math.floor(i/6)*18;p+=`<g transform="translate(${x} ${y})"><circle cx="0" cy="0" r="4" fill="#e0b48a"/><path d="M-5 13 L-3 4 H3 L5 13Z" fill="${mood}"/></g>`}
+  document.getElementById('people').innerHTML=p;
+}
+function meters(){
+  document.getElementById('meters').innerHTML=Object.keys(NAMES).map(k=>`<div class="meter"><div class="row"><span>${NAMES[k]}</span><b>${S[k]}</b></div><div class="bar"><i class="${S[k]<25?'low':''}" style="width:${S[k]}%"></i></div></div>`).join('');
+  document.getElementById('w1').classList.toggle('on',S.warns>=1);
+  document.getElementById('w2').classList.toggle('on',S.warns>=2);
+  document.getElementById('year').textContent=S.step<SC.length?`Решение ${S.step+1} из ${SC.length}`:'Срок завершён';
+  document.getElementById('dots').innerHTML=SC.map((_,i)=>`<span class="${i<S.step?'done':''}"></span>`).join('');
+  drawMap();
+}
+function intro(){
+  card.innerHTML=`<span class="tag">Клятва</span><h2>Вы — наместник Озёрии</h2><p class="lead">Царь вручил вам перстень наместника и доверил провинцию на пять лет. Впереди восемь решений. После каждого вы узнаете, мудро ли поступили, увидите перемены на карте — и как похожий вопрос решается в России сегодня.</p><p class="lead">Если милость царя или терпение Совета иссякнут или царь разгневается дважды, ваше правление закончится раньше срока.</p><button class="next" id="go">Принести клятву</button>`;
+  document.getElementById('go').onclick=show;
+}
+function show(){
+  const s=SC[S.step];
+  S.f.boats=0;if(s.flood)S.f.flood=1;
+  meters();
+  card.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.t}</h2><p class="lead">${s.d}</p><div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}">${o.a}</button>`).join('')}</div>`;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+}
+function choose(i){
+  const s=SC[S.step],o=s.o[i];
+  for(const k in o.fx)S[k]=clamp(S[k]+o.fx[k]);
+  if(o.set)Object.assign(S.f,o.set);
+  if(o.warn)S.warns++;
+  S.log.push({t:s.t,a:o.a,ok:o.ok});
+  S.step++;meters();
+  if(s.flood&&o.set&&o.set.boats)setTimeout(()=>{S.f.flood=0;drawMap()},1600);
+  const fx=Object.entries(o.fx).map(([k,v])=>`<span class="${v<0?'neg':''}">${NAMES[k]} ${v>0?'+':''}${v}</span>`).join('')+(o.warn?'<span class="neg">Царский гнев</span>':'');
+  card.innerHTML=`<span class="stamp ${o.ok?'okst':''}">${o.ok?'ПО ЗАКОНУ':'ПРОТИВ ЗАКОНА'}</span><span class="tag">${s.tag}</span><h2>${s.t}</h2><p class="lead">Ваше решение: ${o.a.charAt(0).toLowerCase()+o.a.slice(1)}.</p><div class="verdict ${o.ok?'':'bad'}"><h3>${o.v}</h3><p>${o.law}</p><div class="today"><b>Как сегодня:</b> ${o.now}</div><div class="fx">${fx}</div></div><button class="next" id="nx">${over()?'Чем всё закончилось':'Дальше'}</button>`;
+  document.getElementById('nx').onclick=()=>over()?end():show();
+}
+function over(){return S.warns>=2||S.pres<=0||S.parl<=0||S.people<=0||S.budget<=0||S.step>=SC.length}
+function end(){
+  let h,txt;
+  if(S.warns>=2){h='Царь отозвал наместника';txt='Дважды прогневить царя — слишком много. Гонец привёз указ: перстень наместника вернуть в столицу.'}
+  else if(S.pres<=0){h='Вы утратили милость царя';txt='Царь больше вам не доверяет. Новый наместник уже в пути.'}
+  else if(S.parl<=0){h='Совет старейшин против вас';txt='Старейшины отправили царю жалобу, и он прислушался к ним.'}
+  else if(S.people<=0){h='Народ восстал';txt='Любовь народа иссякла. Горожане вышли на площадь, и правление пришлось оставить.'}
+  else if(S.budget<=0){h='Казна опустела';txt='Нечем платить даже стражникам и писцам. Остаток срока провинцией управляют царские казначеи.'}
+  else{h='Правление завершено с честью';txt='Вы правили все пять лет. Царь благодарит вас, а жители вспоминают добрым словом.'}
+  const sc=Math.max(0,Math.round((S.budget+S.people+S.pres+S.parl)/4)-S.warns*15);
+  const legal=S.log.filter(x=>x.ok).length;
+  card.innerHTML=`<span class="tag">Летопись правления</span><h2>${h}</h2><p class="lead">${txt}</p><div class="end"><div class="score">${sc}</div><p>слава наместника из 100 · решений по закону: ${legal} из ${S.log.length}</p><ul>${S.log.map(x=>`<li>${x.ok?'✔':'✘'} ${x.t}: ${x.a}</li>`).join('')}</ul></div><button class="next" id="again">Править снова</button>`;
+  document.getElementById('again').onclick=()=>{Object.assign(S,{budget:55,people:55,pres:60,parl:60,warns:0,step:0,log:[],f:{}});meters();intro()};
+}
+meters();intro();
+
+const Q=[
+ ['Выпуск денег','f'],['Оборона и безопасность','f'],['Внешняя политика','f'],['Границы и устройство страны','f'],
+ ['Охрана памятников истории','j'],['Общие вопросы образования','j'],['Земля и недра','j'],['Кадры судов и полиции, нотариат','j'],['Защита прав и свобод человека','j']
+];
+let qr=0,qd=0;
+const qz=document.getElementById('quiz');
+qz.innerHTML=Q.map((q,i)=>`<div class="qi"><p>${q[0]}</p><div class="qb" data-i="${i}"><button data-v="f">Только центр</button><button data-v="j">Центр вместе с регионами</button></div><small id="qs${i}"></small></div>`).join('');
+qz.querySelectorAll('.qb').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(g.dataset.done)return;g.dataset.done=1;const q=Q[+g.dataset.i];qd++;
+  if(b.dataset.v===q[1]){b.classList.add('right');qr++}else{b.classList.add('wrong');g.querySelector(`[data-v="${q[1]}"]`).classList.add('right')}
+  document.getElementById('qs'+g.dataset.i).textContent=q[1]==='f'?'По Конституции решает только федеральный центр.':'По Конституции это совместное ведение центра и регионов.';
+  document.getElementById('qscore').textContent=`Верно ${qr} из ${qd}`+(qd===Q.length?' — все таблички открыты.':'');
+}));
+}
+</script>
+</body>
+</html>
