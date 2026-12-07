@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Царство Озёрия</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf3e2;--sand:#f4e6c8;--parch:#fffaf0;--ink:#2a1a0e;--mute:#7a6347;--lap:#1d4fc4;--lap2:#e6edff;--night:#0e1a3d;--night2:#16295e;--tq:#0fa898;--gold:#f2b134;--gold2:#c98a12;--red:#d4422a;--ok:#1f9a4c;--line:#e8d4ad;--card:#fff6e4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Philosopher,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sub{max-width:62ch;margin:0 0 28px;color:var(--mute);font-size:17px}
+.sec h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:12px;letter-spacing:-.01em}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 13px "Golos Text",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.kick::before,.kick::after{content:"";width:28px;height:2px;background:currentColor;opacity:.6}
+.meander{height:24px;background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 21.5H24M3 21.5V3H21V18H8V8H16V13' fill='none' stroke='%23f2b134' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x center/24px 24px;border-bottom:4px solid var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* HERO */
+.top{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#0b1533 0%,#16337f 55%,#2f63d6 82%,#f0a94a 100%);min-height:clamp(520px,72vh,680px);display:flex;align-items:flex-start}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 8% 12%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 22% 30%,#fff 50%,transparent 52%),radial-gradient(2px 2px at 35% 8%,#ffe9a8 50%,transparent 52%),radial-gradient(1.5px 1.5px at 48% 22%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 62% 10%,#fff 50%,transparent 52%),radial-gradient(2px 2px at 74% 28%,#ffe9a8 50%,transparent 52%),radial-gradient(1.5px 1.5px at 88% 6%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 94% 34%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 15% 44%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 55% 40%,#fff 50%,transparent 52%);animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.45}}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(300px,46%)}
+.halo{animation:halo 5s ease-in-out infinite;transform-origin:1130px 110px}@keyframes halo{50%{transform:scale(1.12);opacity:.75}}
+.hbird{animation:hb 22s linear infinite}@keyframes hb{from{transform:translate(-80px,60px)}to{transform:translate(1520px,10px)}}
+.hcar{animation:hc 40s linear infinite}@keyframes hc{from{transform:translate(1500px,282px)}to{transform:translate(-80px,282px)}}
+.hero{position:relative;width:100%;padding:clamp(48px,8vw,96px) max(5vw,16px) 0}
+.hero .kick{color:var(--gold)}
+.top h1{font-size:clamp(52px,9vw,112px);line-height:.95;background:linear-gradient(180deg,#fff6d8 10%,#f2b134 70%,#d98a12);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25));animation:rise .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.top p{max-width:52ch;margin:18px 0 0;font-size:clamp(16px,1.6vw,19px);color:#e4ebff;animation:rise .9s .15s both}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;animation:rise .9s .3s both}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.gold{background:linear-gradient(180deg,#ffd76a,#f2b134);color:#2a1a0e;box-shadow:0 6px 0 #b77d0e,0 12px 24px rgba(0,0,0,.3)}
+.btn.gold:hover{transform:translateY(-2px)}.btn.gold:active{transform:translateY(4px);box-shadow:0 2px 0 #b77d0e}
+.btn.ghost{color:#fff;border:2px solid rgba(255,255,255,.55)}.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.facts{list-style:none;display:flex;gap:28px;padding:0;margin:30px 0 0;animation:rise .9s .45s both}
+.facts li{font-size:14px;color:#c9d6ff}.facts b{display:block;font:700 34px/1 Philosopher,serif;color:#fff}
+@media(max-width:700px){.sky{height:200px}.top{min-height:780px}}
+
+/* ROLES */
+#pick{background:var(--bg)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.role{--rc:#d4422a;--rbg:#ffe3d6;position:relative;overflow:hidden;background:var(--parch);border:2px solid var(--line);border-radius:24px;padding:0 0 22px;text-align:center;color:var(--ink);display:flex;flex-direction:column;align-items:center;transition:transform .25s,box-shadow .25s,border-color .25s}
+.role[data-r=nam]{--rc:#1d4fc4;--rbg:#dfe8ff}.role[data-r=eld]{--rc:#0fa898;--rbg:#d3f5f0}
+.role::before{content:"";align-self:stretch;height:96px;background:linear-gradient(135deg,var(--rc),color-mix(in srgb,var(--rc) 55%,#f2b134));margin-bottom:-56px}
+.role svg{width:112px;height:112px;border-radius:50%;border:5px solid var(--parch);box-shadow:0 6px 16px rgba(0,0,0,.15);background:var(--rbg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.role>span{display:flex;flex-direction:column;align-items:center;padding:12px 20px 0}
+.role h3{font-size:30px;margin-top:4px}.role p{margin:6px 0 0;font-size:15px;color:var(--mute);max-width:30ch}
+.role .lvl{order:-1;display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rc)!important;background:transparent!important;padding:0;margin:0}
+.role::after{content:"Играть →";margin-top:16px;font-weight:700;font-size:14px;color:#fff;background:var(--rc);border-radius:999px;padding:8px 20px;transition:transform .2s}
+.role:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(42,26,14,.14);border-color:var(--rc)}
+.role:hover svg{transform:rotate(-6deg) scale(1.06)}
+.role.on{border-color:var(--gold);box-shadow:0 0 0 5px rgba(242,177,52,.35),0 18px 36px rgba(42,26,14,.14)}
+.role.on::after{content:"✓ Вы правите";background:var(--gold);color:#2a1a0e}
+
+/* GAME */
+.game{background:#f1dfba}main.game{background:linear-gradient(180deg,var(--sand),#f1dfba)}
+main.game{padding-bottom:28px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:22px;align-items:start}
+@media(max-width:880px){.board{grid-template-columns:minmax(0,1fr)}}
+.mapbox{border-radius:26px;overflow:hidden;position:relative;background:#f0d08c;padding:10px;background:linear-gradient(145deg,#a8703a,#7a4b22);box-shadow:0 22px 44px rgba(90,52,18,.3),inset 0 2px 0 rgba(255,255,255,.25)}
+.mapbox svg{display:block;width:100%;height:auto;border-radius:18px;box-shadow:inset 0 0 0 3px var(--gold)}
+.hint{position:absolute;left:22px;bottom:22px;right:22px;background:var(--parch);color:var(--ink);border-left:6px solid var(--gold);border-radius:14px;padding:12px 16px;font-size:14px;box-shadow:0 10px 26px rgba(0,0,0,.25);transform:translateY(10px);opacity:0;transition:.3s;pointer-events:none}
+.hint.on{transform:none;opacity:1}.hint b{display:block;font:700 18px Philosopher,serif}
+.lbl{font:700 14px Philosopher,Georgia,serif;fill:#2a1a0e;paint-order:stroke;stroke:rgba(255,250,240,.95);stroke-width:4px}
+.hot{cursor:pointer;transition:filter .2s}.hot:hover{filter:brightness(1.12) drop-shadow(0 0 6px #fff)}
+.sunr{animation:spin 30s linear infinite;transform-origin:740px 50px}@keyframes spin{to{transform:rotate(360deg)}}
+.wave{animation:wave 3s ease-in-out infinite}@keyframes wave{50%{transform:translateX(7px)}}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+.smoke{animation:smoke 3.5s ease-out infinite}@keyframes smoke{from{transform:translateY(0);opacity:.85}to{transform:translateY(-26px) scale(1.4);opacity:0}}
+.bird{animation:fly 18s linear infinite}@keyframes fly{from{transform:translate(-60px,0)}to{transform:translate(880px,-30px)}}
+.flag{animation:flap 1.2s ease-in-out infinite;transform-origin:left center}@keyframes flap{50%{transform:skewY(8deg) scaleX(.9)}}
+.glint{animation:glint 4s ease-in-out infinite}@keyframes glint{50%{opacity:.25}}
+.flood{fill:#2f8fd8;opacity:0;transition:opacity 1s}.flood.on{opacity:.82}
+.show{opacity:0;transition:opacity .8s,transform .8s;transform:translateY(8px)}.show.on{opacity:1;transform:none}
+.blink{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.25}}
+.pp{animation:hop 1.6s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-3px)}}
+.side{display:grid;gap:14px}
+.panel{background:var(--parch);border:2px solid var(--line);border-radius:22px;padding:20px}
+.panel h2{font-size:22px;margin-bottom:10px}
+.panel:first-child{background:linear-gradient(160deg,var(--night2),var(--night));border:0;color:#f3ecdc;box-shadow:0 18px 36px rgba(14,26,61,.35);position:relative;overflow:hidden}
+.panel:first-child::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 21.5H24M3 21.5V3H21V18H8V8H16V13' fill='none' stroke='%23f2b134' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x center/14px 14px;opacity:.9}
+.panel:first-child h2{color:var(--gold);margin-top:6px}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:14px;font-weight:700;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px}
+.who i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,177,52,.3);animation:glint 2s infinite}
+.meter{margin:0 0 12px}
+.meter .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:5px;color:#cfd7f0}
+.meter .row b{font-variant-numeric:tabular-nums;color:#fff}
+.bar{height:12px;background:rgba(255,255,255,.12);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f2b134,#ffe08a);border-radius:7px;transition:width .6s cubic-bezier(.3,1.4,.5,1);box-shadow:0 0 10px rgba(242,177,52,.6)}
+.bar i.low{background:linear-gradient(90deg,#d4422a,#ff7a62);box-shadow:0 0 10px rgba(255,90,60,.6)}
+.warns{display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap;color:#cfd7f0;margin-top:4px}
+.seal{width:30px;height:30px;border-radius:50%;border:2px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:12px;font-weight:700;color:#cfd7f0;transition:.3s}
+.seal.on{border:2px solid #ff7a62;color:#fff;background:var(--red);transform:scale(1.15)}
+.dots{display:flex;gap:5px;margin-top:12px}.dots span{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.15);transition:.4s}.dots span.done{background:var(--gold)}
+.year{font-size:14px;color:#aab6da;margin-top:8px}
+.panel:last-child h2{color:var(--lap)}
+
+/* DECISION CARD */
+.card{background:var(--parch);border-radius:28px;padding:clamp(24px,3.4vw,44px);position:relative;overflow:hidden;box-shadow:0 22px 50px rgba(90,52,18,.18),0 0 0 2px var(--line)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 21.5H24M3 21.5V3H21V18H8V8H16V13' fill='none' stroke='%23f2b134' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x center/16px 16px}
+.card.shake{animation:shake .5s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.card.glow{animation:glow 1s}@keyframes glow{30%{box-shadow:0 0 0 10px rgba(31,154,76,.3),0 22px 50px rgba(90,52,18,.18)}}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:6px 999px 999px 6px;padding:5px 16px 5px 12px;margin:8px 0 14px}
+.card h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:12px}
+.card p.lead{font-size:18px;max-width:64ch;margin:0 0 20px;color:#4a3520}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;counter-reset:o}
+.opt{counter-increment:o;position:relative;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:18px 18px 18px 64px;min-height:72px;font-size:16px;font-weight:600;transition:border-color .2s,transform .2s,box-shadow .2s;animation:pop .45s backwards;box-shadow:0 4px 0 var(--line)}
+.opt::before{content:counter(o,cyrillic-upper);position:absolute;left:16px;top:50%;translate:0 -50%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--night);color:var(--gold);font:700 17px Philosopher,serif;transition:.2s}
+.opt:nth-child(1)::before{content:"А"}.opt:nth-child(2)::before{content:"Б"}.opt:nth-child(3)::before{content:"В"}
+.opt:nth-child(2){animation-delay:.08s}.opt:nth-child(3){animation-delay:.16s}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.opt:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 10px 22px rgba(242,177,52,.3)}
+.opt:hover::before{background:var(--gold);color:var(--night);transform:rotate(-10deg)}
+.verdict{margin-top:16px;border-radius:18px;padding:20px 22px;background:#eefaf2;border:2px solid #bfe6cc;animation:pop .45s}
+.verdict.bad{background:#fff0ec;border-color:#f6c7bb}
+.verdict h3{font-size:26px;margin-bottom:6px;color:var(--ok)}.verdict.bad h3{color:var(--red)}
+.verdict p{font-size:16px;margin:0 0 8px;max-width:70ch}
+.today{font-size:15px;background:#fff;border:2px dashed #b9c9f2;border-radius:14px;padding:12px 14px;margin-top:12px}.today b{color:var(--lap)}
+.fx{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fx span{font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;background:#d6f3e0;color:var(--ok);white-space:nowrap}
+.fx span.neg{background:#fde0d8;color:var(--red)}
+.stamp{position:absolute;top:34px;right:26px;transform:rotate(-8deg);border:4px double var(--red);color:var(--red);font:700 19px Philosopher,serif;letter-spacing:.06em;padding:6px 14px;border-radius:10px;background:rgba(255,255,255,.6);animation:stamp .45s cubic-bezier(.3,1.6,.5,1)}
+.stamp.okst{border-color:var(--ok);color:var(--ok)}
+@keyframes stamp{from{transform:rotate(-30deg) scale(2.4);opacity:0}}
+@media(max-width:600px){.stamp{position:static;display:inline-block;margin:6px 0 4px}}
+.next{margin-top:20px;margin-right:8px;background:linear-gradient(180deg,#ffd76a,#f2b134);color:#2a1a0e;border:0;border-radius:999px;padding:12px 28px;min-height:48px;font-weight:700;box-shadow:0 5px 0 #b77d0e;transition:transform .15s}
+.next:hover{transform:translateY(-2px)}.next:active{transform:translateY(3px);box-shadow:0 2px 0 #b77d0e}
+.end ul{padding-left:20px;margin:8px 0 0}
+.score{font:700 clamp(64px,9vw,104px)/1 Philosopher,serif;background:linear-gradient(180deg,#f2b134,#c8462b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.medals{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.medals span{background:linear-gradient(180deg,#ffe08a,#f2b134);color:#3a2600;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 #b77d0e;animation:pop .5s backwards}
+.coin{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#f2b134 60%,#c98a12);pointer-events:none;animation:coin 1.2s ease-out forwards}
+@keyframes coin{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+
+/* LADDER (dark) */
+.dark{background:radial-gradient(ellipse at 80% 0%,#21408f 0%,transparent 55%),var(--night);color:#e9e2d0;position:relative}
+.dark h2{color:#fff}.dark .sub{color:#b5c0e0}.dark .kick{color:var(--gold)}
+.ladder{display:grid;gap:18px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:12px;align-items:stretch}
+.step .a,.step .b{border-radius:20px;padding:20px 22px;color:#fff;position:relative}
+.step .a{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14)}
+.step .a h3,.step .b h3{font-size:24px;margin-bottom:6px}.step .a p,.step .b p{margin:0;font-size:15px;opacity:.92}
+.step .arr{display:grid;place-items:center;font:700 30px Philosopher,serif;color:var(--night);background:var(--gold);border-radius:50%;width:56px;height:56px;align-self:center;box-shadow:0 0 0 6px rgba(242,177,52,.2)}
+.step:nth-child(1) .b{background:linear-gradient(135deg,#d4422a,#a32d18)}.step:nth-child(1) .a h3{color:#ff9b85}
+.step:nth-child(2) .b{background:linear-gradient(135deg,#2a62e0,#16379a)}.step:nth-child(2) .a h3{color:#9fbaff}
+.step:nth-child(3) .b{background:linear-gradient(135deg,#12b5a6,#0b7f74)}.step:nth-child(3) .a h3{color:#7ee6da}
+.step{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.9,.3,1.1)}.step.vis{opacity:1;transform:none}
+.step:nth-child(2){transition-delay:.15s}.step:nth-child(3){transition-delay:.3s}
+@media(max-width:640px){.step{grid-template-columns:minmax(0,1fr)}.step .arr{justify-self:center;transform:rotate(90deg)}}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:30px}
+.cols3 div{background:rgba(255,255,255,.06);border-top:4px solid var(--gold);border-radius:16px;padding:18px 20px}
+.cols3 h3{font-size:21px;color:var(--gold);margin-bottom:6px}.cols3 p{margin:0;font-size:15px;color:#d6dcef}
+
+/* QUIZ */
+.quiz{background:linear-gradient(180deg,#fdf6e6,#f6e8c9)}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:900px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.qi{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 0 var(--line);transition:transform .2s}
+.qi:hover{transform:translateY(-3px)}
+.qi p{margin:0 0 12px;font:700 19px/1.25 Philosopher,serif}
+.qb{display:flex;gap:6px;flex-wrap:wrap}
+.qb button{flex:1;min-height:42px;border:2px solid var(--line);border-radius:999px;background:var(--parch);color:var(--ink);font-size:14px;font-weight:600;transition:.2s}
+.qb button[data-v=c]:hover{border-color:#d4422a;color:#d4422a}.qb button[data-v=r]:hover{border-color:#1d4fc4;color:#1d4fc4}.qb button[data-v=m]:hover{border-color:#0fa898;color:#0b7f74}
+.qb button.right{background:var(--ok);color:#fff!important;border-color:var(--ok);transform:scale(1.05)}
+.qb button.wrong{background:var(--red);color:#fff!important;border-color:var(--red)}
+.qi small{display:block;margin-top:10px;color:var(--mute);font-size:13px}
+.qscore{margin-top:20px;font:700 22px Philosopher,serif;color:var(--lap)}
+
+/* GLOSSARY */
+.glossec{background:var(--bg)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.gl{border-radius:20px;padding:22px;background:#fff;border:2px solid var(--line);transition:.25s;position:relative}
+.gl::before{content:attr(data-l);display:grid;margin-bottom:14px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--night);color:var(--gold);font:700 22px Philosopher,serif;transform:rotate(-6deg);transition:.25s}
+.gl:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 24px rgba(90,52,18,.12)}
+.gl:hover::before{transform:rotate(6deg) scale(1.08);background:var(--gold);color:var(--night)}
+.gl b{font-family:Philosopher,serif;font-size:21px;color:var(--ink);display:block;margin-bottom:4px}
+.gl p{margin:0;font-size:15px;color:#4a3520}
+details{margin-top:30px;font-size:14px;color:var(--mute)}details a{color:var(--lap)}details li{margin:3px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.foot{background:var(--night);color:#b5c0e0;padding:28px max(5vw,16px) 36px;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.foot b{font:700 22px Philosopher,serif;color:var(--gold)}
+.qb button:disabled{opacity:1;cursor:default}.qb button:disabled:not(.right):not(.wrong){opacity:.45}
+.gl b{line-height:1.2}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="stars" aria-hidden="true"></div>
+ <svg class="sky" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><radialGradient id="halo"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset=".35" stop-color="#f2b134" stop-opacity=".35"/><stop offset="1" stop-color="#f2b134" stop-opacity="0"/></radialGradient></defs>
+  <circle class="halo" cx="1130" cy="110" r="170" fill="url(#halo)"/>
+  <circle cx="1130" cy="110" r="58" fill="#ffd25e"/>
+  <g class="hbird"><path d="M0 0 q7 -7 14 0 q7 -7 14 0" stroke="#0b1533" stroke-width="2.5" fill="none"/><path d="M40 18 q6 -6 12 0 q6 -6 12 0" stroke="#0b1533" stroke-width="2.5" fill="none"/></g>
+  <g fill="#1b2f6b">
+   <path d="M760 300 V230 h40 v-30 h40 v-30 h40 v-30 h60 v30 h40 v30 h40 v30 h40 v70Z"/>
+   <path d="M0 300 V250 q60 -30 120 -10 t140 0 t160 -6 V300Z"/>
+  </g>
+  <g fill="#0b1533">
+   <path d="M1000 300 V196 h330 V300Z"/>
+   <path d="M985 198 L1165 128 L1345 198Z"/>
+   <rect x="975" y="196" width="380" height="12"/>
+  </g>
+  <g fill="#1b2f6b"><rect x="1018" y="214" width="16" height="86"/><rect x="1062" y="214" width="16" height="86"/><rect x="1106" y="214" width="16" height="86"/><rect x="1208" y="214" width="16" height="86"/><rect x="1252" y="214" width="16" height="86"/><rect x="1296" y="214" width="16" height="86"/></g>
+  <rect x="1145" y="236" width="40" height="64" rx="20" fill="#f2b134" opacity=".85"/>
+  <g fill="#0b1533">
+   <path d="M0 300 V268 h40 v-14 h14 v14 h40 v-14 h14 v14 h40 v-14 h14 v14 h40 v-14 h14 v14 h40 V300Z"/>
+   <path d="M330 300 V240 h28 v-24 l14 -12 l14 12 v24 h28 V300Z"/>
+   <path d="M600 300 q4 -50 2 -90" stroke="#0b1533" stroke-width="7" fill="none"/>
+   <path d="M602 210 q-30 -6 -44 12 M602 210 q30 -6 44 12 M602 210 q-12 -24 -36 -24 M602 210 q12 -24 36 -24" stroke="#0b1533" stroke-width="8" fill="none" stroke-linecap="round"/>
+   <path d="M1400 300 q4 -50 2 -80" stroke="#0b1533" stroke-width="7" fill="none"/>
+   <path d="M1402 220 q-28 -6 -40 10 M1402 220 q28 -6 40 10 M1402 220 q-12 -22 -32 -22 M1402 220 q12 -22 32 -22" stroke="#0b1533" stroke-width="8" fill="none" stroke-linecap="round"/>
+   <rect x="0" y="292" width="1440" height="8"/>
+  </g>
+  <g class="hcar"><g fill="#0b1533"><ellipse cx="0" cy="0" rx="14" ry="8"/><circle cx="-4" cy="-9" r="6"/><path d="M12 -2 q6 -12 10 -16" stroke="#0b1533" stroke-width="5" fill="none"/><path d="M-9 6 v12 M9 6 v12" stroke="#0b1533" stroke-width="3"/></g>
+   <g fill="#0b1533" transform="translate(40 0)"><ellipse cx="0" cy="0" rx="14" ry="8"/><circle cx="-4" cy="-9" r="6"/><path d="M12 -2 q6 -12 10 -16" stroke="#0b1533" stroke-width="5" fill="none"/><path d="M-9 6 v12 M9 6 v12" stroke="#0b1533" stroke-width="3"/></g></g>
+ </svg>
+ <div class="wrap hero">
+  <div class="kick">Исторический симулятор правителя</div>
+  <h1>Царство Озёрия</h1>
+  <p>Станьте царём, наместником провинции или старейшиной вольного города. Принимайте решения, смотрите, как оживает карта, и узнавайте, как такие вопросы решаются в России сегодня.</p>
+  <div class="cta"><a class="btn gold" href="#pick">Начать правление</a><a class="btn ghost" href="#ladderSec">Как устроена власть</a></div>
+  <ul class="facts"><li><b>3</b>роли</li><li><b>18</b>решений</li><li><b>9</b>загадок</li></ul>
+ </div>
+</header>
+<div class="meander" aria-hidden="true"></div>
+
+
+<section class="band sec" id="pick"><div class="wrap">
+  <div class="kick">Глава I</div><h2>Кем вы будете править?</h2><p class="sub">У каждой роли свои права, свои соблазны и свои ловушки. Пройдите все три — вопросы у них разные.</p>
+  <div class="roles" id="roles">
+   <button class="role" data-r="tsar"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#ffe9b8"/><circle cx="36" cy="40" r="14" fill="#e8b48a"/><path d="M20 30 L24 14 L31 24 L36 10 L41 24 L48 14 L52 30Z" fill="#f2b134" stroke="#c98a12" stroke-width="2"/><path d="M22 56 q14 12 28 0 v10 h-28z" fill="#e5432b"/></svg><span><h3>Царь</h3><p>Правит всем царством, пишет законы для всех.</p><span class="lvl" style="background:#e5432b">центр</span></span></button>
+   <button class="role" data-r="nam"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#dfeaff"/><circle cx="36" cy="38" r="14" fill="#e8b48a"/><path d="M20 30 q16 -18 32 0" fill="#1d5bd6"/><circle cx="52" cy="50" r="6" fill="#f2b134" stroke="#c98a12" stroke-width="2"/><path d="M22 56 q14 12 28 0 v10 h-28z" fill="#1d5bd6"/></svg><span><h3>Наместник</h3><p>Управляет провинцией Озёрия от имени царя.</p><span class="lvl" style="background:#1d5bd6">провинция</span></span></button>
+   <button class="role" data-r="eld"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#d8f6f2"/><circle cx="36" cy="36" r="14" fill="#e8b48a"/><path d="M26 42 q10 18 20 0 q-10 6 -20 0z" fill="#f4f1ea"/><path d="M22 28 q14 -12 28 0" fill="#f4f1ea"/><path d="M22 56 q14 12 28 0 v10 h-28z" fill="#12b5a6"/></svg><span><h3>Старейшина</h3><p>Глава вольного города Озёрска, выбран горожанами.</p><span class="lvl" style="background:#12b5a6">город</span></span></button>
+  </div>
+</div></section>
+
+<main class="band sec game" id="game"><div class="wrap">
+ <div class="kick">Глава II</div><h2>Ваши владения</h2><p class="sub">Карта живая: нажимайте на поля, деревню, дворец и кузни, а решения меняют её прямо у вас на глазах.</p>
+ <div class="board">
+  <div class="mapbox" id="mapbox">
+   <svg viewBox="0 0 800 470" role="img" aria-label="Анимированная карта царства Озёрия" id="map">
+    <defs>
+     <g id="hut"><rect x="-1" y="16" width="26" height="5" rx="2" fill="rgba(0,0,0,.15)"/><rect x="0" y="0" width="24" height="18" fill="#fbe3b4"/><rect x="-2" y="-3" width="28" height="5" fill="#e09a4f"/><rect x="9" y="8" width="6" height="10" fill="#7a4520"/><rect x="3" y="5" width="4" height="3" fill="#7a4520"/></g>
+     <g id="hut2"><rect x="-1" y="16" width="26" height="5" rx="2" fill="rgba(0,0,0,.15)"/><rect x="0" y="0" width="24" height="18" fill="#fff2d6"/><path d="M-3 1 L12 -9 L27 1Z" fill="#e5432b"/><rect x="15" y="8" width="6" height="10" fill="#7a4520"/></g>
+     <g id="olive"><ellipse cx="0" cy="13" rx="8" ry="3" fill="rgba(0,0,0,.15)"/><rect x="-1.5" y="4" width="3" height="9" fill="#7a5a36"/><circle cx="0" cy="0" r="8" fill="#7fb24a"/><circle cx="3" cy="2" r="4" fill="#5f9a35"/></g>
+     <g id="palm"><path d="M0 14 Q2 4 0 -6" stroke="#8a5a2a" stroke-width="3" fill="none"/><path d="M0 -6 q-10 -2 -14 4 M0 -6 q10 -2 14 4 M0 -6 q-4 -8 -12 -8 M0 -6 q4 -8 12 -8" stroke="#2fa24a" stroke-width="3.5" fill="none"/></g>
+     <g id="ox"><ellipse cx="0" cy="0" rx="8" ry="4.5" fill="#9a5c2e"/><circle cx="9" cy="-2" r="3" fill="#9a5c2e"/><path d="M8 -5 l-2 -3 M10 -5 l2 -3" stroke="#fff" stroke-width="1.4"/></g>
+     <g id="camel"><ellipse cx="0" cy="0" rx="9" ry="5" fill="#d9a55c"/><circle cx="-2" cy="-5" r="4" fill="#d9a55c"/><path d="M8 -1 q4 -8 6 -10" stroke="#d9a55c" stroke-width="3" fill="none"/><path d="M-6 4 v7 M6 4 v7" stroke="#8a6a3c" stroke-width="2"/><rect x="-6" y="-9" width="10" height="5" fill="#e5432b"/></g>
+     <g id="birdg"><path d="M0 0 q5 -5 10 0 q5 -5 10 0" stroke="#22180f" stroke-width="2" fill="none"/></g>
+    </defs>
+    <rect width="800" height="470" fill="#f3d58f"/>
+    <path d="M0 300 Q200 250 420 320 T800 290 V470 H0Z" fill="#e9c57a"/>
+    <g class="sunr"><g fill="#ffd34d" opacity=".55"><rect x="737" y="0" width="6" height="18"/><rect x="737" y="82" width="6" height="18"/><rect x="690" y="47" width="18" height="6"/><rect x="772" y="47" width="18" height="6"/></g></g>
+    <circle cx="740" cy="50" r="24" fill="#ffc93c"/>
+    <g class="hot" data-k="farm">
+     <path d="M40 40 L230 30 L250 130 L60 150Z" fill="#ffd24a"/>
+     <path d="M60 60 L238 52 M65 85 L242 76 M70 110 L246 100" stroke="#e6ad1f" stroke-width="3" fill="none"/>
+     <path d="M60 160 L250 142 L256 205 L70 220Z" fill="#8fd16a"/>
+     <use href="#olive" x="280" y="60"/><use href="#olive" x="310" y="75"/><use href="#olive" x="340" y="58"/><use href="#olive" x="300" y="105"/><use href="#olive" x="335" y="100"/>
+     <g class="bob"><use href="#ox" x="120" y="185"/><use href="#ox" x="160" y="195"/></g><use href="#ox" x="200" y="178"/>
+     <text class="lbl" x="90" y="24">Пшеничные поля и оливы</text>
+    </g>
+    <path d="M430 -10 C420 60 470 100 440 160 C410 220 330 230 300 280 C270 330 210 360 150 380 L150 410 C230 390 300 350 330 300 C360 255 440 240 470 170 C500 100 455 50 465 -10Z" fill="#1fb3d6"/>
+    <path class="glint" d="M445 20 q8 20 -2 40 M455 120 q-10 20 -20 30 M360 250 q-20 20 -40 30" stroke="#bff0ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="120" cy="400" rx="115" ry="55" fill="#1fb3d6"/>
+    <ellipse class="wave" cx="100" cy="392" rx="60" ry="18" fill="#7fdcf0"/>
+    <g class="wave"><path d="M70 418 l22 0 l-4 6 l-14 0z" fill="#9a5c2e"/><path d="M81 418 v-14 l8 10z" fill="#fff"/></g>
+    <text class="lbl" x="60" y="458">Священное озеро</text>
+    <g class="hot" data-k="village"><use href="#hut" x="345" y="192"/><use href="#hut2" x="378" y="210"/><use href="#hut" x="352" y="234"/><use href="#hut2" x="250" y="300"/><use href="#hut" x="222" y="318"/><use href="#palm" x="440" y="282"/><text class="lbl" x="415" y="236">Заречье</text></g>
+    <path class="flood" id="flood" d="M320 180 C380 170 430 200 420 250 C400 280 330 270 320 240Z M200 290 C260 280 300 300 290 335 C270 360 210 350 200 320Z"/>
+    <g class="show" id="boats"><g class="bob"><path d="M352 224 h26 l-5 8 h-16z" fill="#9a5c2e"/><path d="M364 224 v-12 l8 10z" fill="#fff"/></g><g class="bob"><path d="M243 314 h26 l-5 8 h-16z" fill="#9a5c2e"/><path d="M255 314 v-12 l8 10z" fill="#fff"/></g></g>
+    <g class="show" id="bridge"><path d="M392 128 q30 -16 60 0" stroke="#9a5c2e" stroke-width="7" fill="none"/><path d="M398 126 v10 M422 118 v14 M446 126 v10" stroke="#9a5c2e" stroke-width="3"/><text class="lbl" x="384" y="112">Новый мост</text></g>
+    <path d="M0 255 C150 240 260 250 330 270 S520 300 600 280 S740 250 800 250" fill="none" stroke="#c98c4a" stroke-width="13" stroke-linecap="round"/>
+    <path d="M0 255 C150 240 260 250 330 270 S520 300 600 280 S740 250 800 250" fill="none" stroke="#efc07e" stroke-width="5" stroke-linecap="round"/>
+    <g class="show" id="potholes"><ellipse cx="160" cy="246" rx="8" ry="4" fill="#7a5a36"/><ellipse cx="540" cy="292" rx="9" ry="4" fill="#7a5a36"/><ellipse cx="700" cy="262" rx="8" ry="4" fill="#7a5a36"/><text class="lbl" x="490" y="320">дорогу размыло</text></g>
+    <g class="show" id="toll"><rect x="40" y="215" width="12" height="46" fill="#9a5c2e"/><rect x="52" y="236" width="48" height="5" fill="#e5432b"/><circle cx="46" cy="210" r="6" fill="#f2b134"/><text class="lbl blink" x="14" y="200">Пошлина!</text></g>
+    <g><rect x="-12" y="-8" width="20" height="10" rx="2" fill="#9a5c2e"/><circle cx="-4" cy="4" r="5" fill="none" stroke="#5a3a1f" stroke-width="2"/><use href="#ox" x="16" y="-2"/>
+     <animateMotion dur="22s" repeatCount="indefinite" rotate="auto" path="M0 255 C150 240 260 250 330 270 S520 300 600 280 S740 250 800 250"/></g>
+    <g class="show" id="bus"><g><use href="#camel" x="-24" y="0"/><use href="#camel" x="0" y="0"/><use href="#camel" x="24" y="0"/>
+     <animateMotion dur="26s" repeatCount="indefinite" path="M800 248 S740 248 600 278 S520 298 330 268 C260 248 150 238 0 253"/></g></g>
+    <rect x="530" y="95" width="255" height="140" rx="14" fill="#fbe8bf" stroke="#c98c4a" stroke-width="8"/>
+    <g fill="#c98c4a"><rect x="522" y="88" width="18" height="22"/><rect x="776" y="88" width="18" height="22"/><rect x="522" y="220" width="18" height="22"/><rect x="776" y="220" width="18" height="22"/></g>
+    <g><path d="M531 88 v-18" stroke="#7a4520" stroke-width="2"/><path class="flag" d="M531 70 h16 l-4 5 l4 5 h-16z" fill="#e5432b"/><path d="M785 88 v-18" stroke="#7a4520" stroke-width="2"/><path class="flag" d="M785 70 h16 l-4 5 l4 5 h-16z" fill="#1d5bd6"/></g>
+    <g class="hot" data-k="city"><use href="#hut2" x="555" y="190"/><use href="#hut" x="595" y="200"/><use href="#hut2" x="740" y="190"/><use href="#hut" x="745" y="120"/><use href="#hut2" x="705" y="200"/><text class="lbl" x="560" y="84">Вольный город Озёрск</text></g>
+    <g class="show" id="lamps"><g fill="#ffd34d"><circle class="glint" cx="560" cy="182" r="5"/><circle class="glint" cx="620" cy="190" r="5"/><circle class="glint" cx="690" cy="190" r="5"/><circle class="glint" cx="760" cy="182" r="5"/></g></g>
+    <g class="hot" data-k="admin" transform="translate(630 118)"><rect x="-4" y="44" width="80" height="6" fill="rgba(0,0,0,.15)"/><rect x="-4" y="38" width="80" height="8" fill="#fff2d6"/><rect x="2" y="10" width="68" height="30" fill="#fffaf0"/><path d="M-6 12 L36 -10 L78 12Z" fill="#1d5bd6"/><path d="M36 -10 L36 -22" stroke="#f2b134" stroke-width="3"/><circle cx="36" cy="-24" r="4" fill="#f2b134"/><g fill="#ecd9b0"><rect x="8" y="12" width="5" height="28"/><rect x="22" y="12" width="5" height="28"/><rect x="45" y="12" width="5" height="28"/><rect x="59" y="12" width="5" height="28"/></g><text class="lbl" x="-8" y="66">Дворец наместника</text></g>
+    <g class="hot" data-k="hospital" transform="translate(560 120)"><rect x="0" y="10" width="44" height="26" fill="#fffaf0"/><path d="M-4 12 L22 -2 L48 12Z" fill="#e5432b"/><g fill="#ecd9b0"><rect x="6" y="12" width="4" height="24"/><rect x="20" y="12" width="4" height="24"/><rect x="34" y="12" width="4" height="24"/></g></g>
+    <g class="hot" data-k="factory" transform="translate(690 330)"><rect x="0" y="10" width="76" height="30" fill="#e0a76a"/><rect x="-2" y="6" width="80" height="6" fill="#b47a40"/><rect x="10" y="20" width="12" height="20" fill="#5a3a1f"/><circle class="glint" cx="50" cy="26" r="9" fill="#ff7a2e"/><circle class="smoke" cx="62" cy="0" r="7" fill="#e9e4da"/><circle class="smoke" cx="62" cy="0" r="6" fill="#e9e4da" style="animation-delay:-1.7s"/><text class="lbl" x="-50" y="62">Кузни и гончарни</text></g>
+    <g class="show" id="market"><g transform="translate(330 370)"><path d="M0 10 L12 0 L24 10Z" fill="#e5432b"/><rect x="2" y="10" width="20" height="14" fill="#fff2d6"/><path d="M30 10 L42 0 L54 10Z" fill="#12b5a6"/><rect x="32" y="10" width="20" height="14" fill="#fff2d6"/><path d="M60 10 L72 0 L84 10Z" fill="#f2b134"/><rect x="62" y="10" width="20" height="14" fill="#fff2d6"/><text class="lbl" x="6" y="44">Ярмарка</text></g></g>
+    <g class="show" id="school"><g class="hot" data-k="school" transform="translate(520 360)"><rect x="0" y="10" width="86" height="30" fill="#fffaf0"/><path d="M-4 12 L43 -8 L90 12Z" fill="#1f9a4c"/><rect x="30" y="18" width="26" height="14" fill="#ffd24a"/><path d="M33 22 h20 M33 27 h16" stroke="#7a5a36" stroke-width="1.5"/><text class="lbl" x="2" y="60">Школа писцов</text></g></g>
+    <g class="show" id="stadium"><g class="hot" data-k="stadium" transform="translate(430 395)"><path d="M0 40 A46 34 0 0 1 92 40Z" fill="#fbe8bf" stroke="#c98c4a" stroke-width="3"/><path d="M14 40 A32 22 0 0 1 78 40Z" fill="#efc07e"/><text class="lbl" x="4" y="62">Амфитеатр</text></g></g>
+    <use href="#palm" x="500" y="40"/><use href="#palm" x="30" y="300"/><use href="#palm" x="260" y="420"/><use href="#olive" x="430" y="360"/><use href="#palm" x="780" y="420"/>
+    <g class="bird"><use href="#birdg" x="0" y="70"/><use href="#birdg" x="26" y="84"/></g>
+    <g class="bird" style="animation-delay:-9s"><use href="#birdg" x="0" y="140"/></g>
+    <g id="people" transform="translate(560 262)"></g>
+    <g id="fxl"></g>
+   </svg>
+   <div class="hint" id="hint"></div>
+  </div>
+  <aside class="side">
+   <div class="panel" aria-label="Показатели"><h2>Табличка правителя</h2><div class="who"><i></i><span id="whoName">Выберите роль</span></div><div id="meters"></div>
+    <div class="warns"><span id="warnName">Нарушения:</span> <span class="seal" id="w1">1</span><span class="seal" id="w2">2</span></div>
+    <div class="year" id="year"></div><div class="dots" id="dots"></div></div>
+   <div class="panel"><h2>Нажмите на карту</h2><p style="margin:0;font-size:14px;color:var(--mute)">Поля, деревня, дворец, кузни — у каждого места своя история. Жители на площади радуются или грустят вместе с вами.</p></div>
+  </aside>
+ </div>
+</div></main>
+
+<section class="band game" style="padding-top:0"><div class="wrap"><div class="card" id="card" aria-live="polite"></div></div></section>
+
+<section class="band sec dark" id="ladderSec"><div class="wrap">
+  <div class="kick">Глава III</div><h2>Лестница власти: тогда и сейчас</h2>
+  <p class="sub">В игре три уровня власти древнего царства. В современной России им соответствуют три уровня единой системы публичной власти.</p>
+  <div class="ladder" id="ladder">
+   <div class="step"><div class="a"><h3>Царь</h3><p>Законы для всего царства, монета, войско, послы.</p></div><div class="arr">→</div><div class="b"><h3>Федеральный центр</h3><p>Федеральные законы, деньги, оборона, внешняя политика.</p></div></div>
+   <div class="step"><div class="a"><h3>Наместник провинции</h3><p>Казна провинции, дороги, лечебницы, помощь в бедствиях.</p></div><div class="arr">→</div><div class="b"><h3>Регион</h3><p>Губернатор и законодательное собрание, региональный бюджет.</p></div></div>
+   <div class="step"><div class="a"><h3>Старейшина вольного города</h3><p>Улицы, фонари, местные сборы, сходы горожан.</p></div><div class="arr">→</div><div class="b"><h3>Местное самоуправление</h3><p>Мэр и городские депутаты, благоустройство, местные налоги.</p></div></div>
+  </div>
+  <div class="cols3">
+   <div><h3>Одна страна — один рынок</h3><p>Ни регион, ни город не могут ставить пошлины и барьеры для товаров и денег из других мест страны.</p></div>
+   <div><h3>Поручение — вместе с деньгами</h3><p>Когда центр поручает региону свои задачи, он выделяет на них деньги. Так же регион передаёт полномочия городу.</p></div>
+   <div><h3>Своё — сами</h3><p>Регион и город сами решают свои вопросы. Центр не командует мэром, губернатор не увольняет его указом.</p></div>
+  </div>
+</div></section>
+
+<section class="band sec quiz"><div class="wrap">
+  <div class="kick">Глава IV</div><h2>Мини-игра «Кто это решает сегодня?»</h2>
+  <p class="sub">Угадайте, какой уровень власти в современной России отвечает за каждое дело: федеральный центр, регион или город.</p>
+  <div class="qgrid" id="quiz"></div>
+  <div class="qscore" id="qscore"></div>
+</div></section>
+
+<section class="band sec glossec"><div class="wrap">
+  <div class="kick">Глава V</div><h2>Словарь правителя</h2>
+  <p class="sub">Слова, которые встречаются в игре, и что они значат сегодня.</p>
+  <div class="gloss">
+   <div class="gl" data-l="Д"><b>Дотация</b><p>Деньги от центра, которые регион тратит на что сочтёт нужным. Помогает бедным регионам выровнять доходы.</p></div>
+   <div class="gl" data-l="С"><b>Субсидия</b><p>Деньги на конкретную цель, например школу. Регион добавляет к ним свои.</p></div>
+   <div class="gl" data-l="С"><b>Субвенция</b><p>Деньги на дела, которые центр поручил региону. Тратить их можно только на это поручение.</p></div>
+   <div class="gl" data-l="С"><b>Совместное ведение</b><p>Вопросы, которые центр и регионы решают вместе: образование, здравоохранение, природа, борьба с бедствиями.</p></div>
+   <div class="gl" data-l="М"><b>Местное самоуправление</b><p>Власть города или села, которую выбирают сами жители. Она самостоятельна и не подчиняется губернатору.</p></div>
+   <div class="gl" data-l="С"><b>Совет Федерации</b><p>Палата парламента, где от каждого региона по два представителя: от законодательной и от исполнительной власти.</p></div>
+   <div class="gl" data-l="Р"><b>Режим ЧС</b><p>Особый порядок работы при бедствии, его вводят власти региона. Не путать с чрезвычайным положением.</p></div>
+   <div class="gl" data-l="Е"><b>Единое экономическое пространство</b><p>Товары, услуги и деньги свободно перемещаются по всей стране без внутренних пошлин.</p></div>
+  </div>
+  <details><summary>Источники для преподавателя</summary><ol>
+    <li><a href="https://www.zakonrf.info/konstitucia/72/">Конституция Российской Федерации</a></li>
+    <li><a href="https://www.consultant.ru/document/cons_doc_LAW_538034/">Закон «Об общих принципах организации публичной власти в субъектах Российской Федерации»</a></li>
+    <li><a href="https://www.zakonrf.info/doc-37083274/gl3-st29/">Тот же закон: меры ответственности главы региона</a></li>
+    <li><a href="https://rulaws.ru/bk/Chast-vtoraya/Razdel-IV/Glava-16/Statya-129/">Бюджетный кодекс: межбюджетные трансферты</a></li>
+  </ol><p>Царство, провинция, город, события и числа на шкалах придуманы для игры. Пояснения «Как сегодня» — по действующим законам России.</p></details>
+</div></section>
+
+<div class="meander" aria-hidden="true"></div><footer class="foot"><div class="wrap"><b>Царство Озёрия</b><span>Учебная игра о том, как делят власть центр, регион и город</span></div></footer>
+<script>
+{
+const ROLES={
+ tsar:{name:'Царь Озёрии',names:{budget:'Царская казна',people:'Любовь народа',up:'Верность провинций',parl:'Совет провинций'},warn:'Ропот мудрецов:',intro:['Вы — царь','Вся Озёрия под вашей рукой: провинции, города, караваны. Ваши законы действуют во всём царстве. Но провинции и города тоже имеют свои права — и если их нарушать, верность провинций тает.'],over:['Мудрецы осудили царя','Вы дважды нарушили собственные законы царства. Мудрецы и провинции отвернулись от вас.']},
+ nam:{name:'Наместник провинции',names:{budget:'Казна провинции',people:'Любовь народа',up:'Милость царя',parl:'Совет старейшин'},warn:'Царский гнев:',intro:['Вы — наместник Озёрии','Царь вручил вам перстень и доверил провинцию на пять лет. Казна, дороги, лечебницы и помощь в бедствиях — ваша забота. Если царь разгневается дважды, правление закончится раньше срока.'],over:['Царь отозвал наместника','Дважды прогневить царя — слишком много. Гонец привёз указ: перстень вернуть в столицу.']},
+ eld:{name:'Старейшина Озёрска',names:{budget:'Городская казна',people:'Любовь горожан',up:'Лад с наместником',parl:'Городское собрание'},warn:'Ревизоры:',intro:['Вы — старейшина Озёрска','Горожане сами выбрали вас главой вольного города. Улицы, фонари, рынок и сходы горожан — ваше дело. Наместник вам не начальник, но ссориться с ним дорого.'],over:['Ревизоры отстранили старейшину','Дважды выйти за пределы своих прав — и царские ревизоры добились вашего отстранения.']}
+};
+const SC={
+tsar:[
+{tag:'Торговля',t:'Провинция просит права на пошлину',d:'Наместник Озёрии просит разрешить брать пошлину с купцов из соседних провинций — так его казна быстрее наполнится.',o:[
+ {a:'Разрешить пошлину',ok:false,fx:{budget:3,up:5,people:-8},warn:true,set:{toll:1},v:'Против закона царства',law:'Царство держится на едином рынке. Как только одна провинция ставит заставу, другие делают то же — и торговля встаёт.',now:'Конституция запрещает устанавливать внутри страны таможенные границы, пошлины и сборы для товаров, услуг и денег.'},
+ {a:'Запретить и открыть общую ярмарку',ok:true,fx:{people:8,budget:-4,up:-3},set:{market:1,bus:1},v:'Мудро',law:'Единый рынок сохранён, купцы со всего царства везут товары на ярмарку.',now:'Товары, услуги и деньги свободно перемещаются по всей стране — это единое экономическое пространство.'}]},
+{tag:'Подати',t:'Как делить подати мастеров?',d:'Мастера платят подать со своих доходов. Казначеи спорят: забирать всё в столицу или оставлять провинциям.',o:[
+ {a:'Забирать всё в столичную казну',ok:true,fx:{budget:12,up:-14,parl:-8},v:'Можно, но провинции обижены',law:'Столица разбогатела, а провинциям не на что чинить дороги — и они ропщут.',now:'Налог на доходы физических лиц — одна из главных опор региональных бюджетов: большая его часть по Бюджетному кодексу зачисляется в регионы.'},
+ {a:'Оставлять большую часть провинциям',ok:true,fx:{budget:-4,up:12,people:5},v:'Мудро',law:'У провинций появились свои деньги, и они сами чинят дороги и лечебницы.',now:'Именно так: большая часть налога на доходы физических лиц поступает в бюджеты регионов и муниципалитетов.'}]},
+{tag:'Поручения',t:'Пособия для вдов и сирот',d:'Вы хотите, чтобы провинции раздавали пособия от вашего имени. Остаётся решить, кто за это платит.',o:[
+ {a:'Поручить и прислать на это серебро',ok:true,fx:{budget:-10,up:8,people:10},v:'Мудро',law:'Провинции выполняют царское поручение на царские деньги — и все довольны.',now:'Когда федерация передаёт регионам свои полномочия, она финансирует их из федерального бюджета — это субвенции.'},
+ {a:'Поручить, но без денег: пусть платят сами',ok:false,fx:{budget:4,up:-15,people:-4},warn:true,v:'Против закона царства',law:'Поручение без серебра разоряет провинции, и они не могут его выполнить.',now:'Передача полномочий от центра к регионам сопровождается передачей денег на их исполнение.'}]},
+{tag:'Суд',t:'Наместник издал указ против царского закона',d:'Наместник приказал делить земли не так, как велит царский закон.',o:[
+ {a:'Послать войско и сжечь указ на площади',ok:false,fx:{up:-15,people:-6},warn:true,v:'Слишком круто',law:'Спор о законах решают судьи, а не воины. Провинции испуганы.',now:'Если закон региона противоречит федеральному, действует федеральный закон, а споры разрешает суд.'},
+ {a:'Передать спор царским судьям',ok:true,fx:{up:6,parl:6},v:'Мудро',law:'Судьи признали указ неправильным, и наместник его исправил.',now:'При противоречии регионального и федерального закона действует федеральный; спор решается в суде.'}]},
+{tag:'Совет',t:'Дать ли провинциям голос?',d:'Провинции просят, чтобы их представители участвовали в принятии царских законов.',o:[
+ {a:'Создать Совет провинций: от каждой по два посланника',ok:true,fx:{parl:15,up:8,budget:-3},v:'Мудро',law:'Провинции теперь слышны в столице, законы стали понятнее.',now:'В Совете Федерации заседают по два представителя от каждого региона: от законодательной и от исполнительной власти.'},
+ {a:'Нет, законы пишет только царь',ok:true,fx:{parl:-15,up:-8},v:'Можно, но провинции недовольны',law:'В древнем царстве так бывало, но провинции чувствуют, что их не слышат.',now:'Сегодня регионы участвуют в федеральном законодательстве через Совет Федерации.'}]},
+{tag:'Казна',t:'Бедная провинция просит помощи',d:'В горной провинции неурожай, своих податей не хватает даже на лечебницы.',o:[
+ {a:'Дать серебро из общей казны на выравнивание',ok:true,fx:{budget:-10,up:10,people:8},set:{school:1},v:'Мудро',law:'Бедная провинция смогла открыть лечебницу и школу писцов.',now:'Это дотация на выравнивание бюджетной обеспеченности: бедные регионы получают деньги из федерального бюджета.'},
+ {a:'Отказать: пусть справляются сами',ok:true,fx:{budget:4,up:-12,people:-8},v:'Можно, но жестоко',law:'Провинция беднеет, люди уезжают.',now:'Выравнивание доходов регионов — одна из задач федерального бюджета.'}]}
+],
+nam:[
+{tag:'Казна',t:'Казна пуста',d:'Медь и камень подорожали, а храм-лечебница ждёт ремонта.',o:[
+ {a:'Взять пошлину с купцов из соседних провинций',ok:false,fx:{budget:10,people:-5,up:-15},warn:true,set:{toll:1},v:'Царь в гневе',law:'Царский закон: всё царство — единый рынок. Купцы пожаловались в столицу.',now:'Конституция запрещает регионам вводить пошлины и другие барьеры для товаров, услуг и денег из других регионов.'},
+ {a:'Просить у царя серебра без условий',ok:true,fx:{budget:12,up:-2},v:'Мудро',law:'Царь дал серебро и не сказал, на что тратить. Но провинция зависит от столицы.',now:'Это дотация: деньги из федерального бюджета, которые регион тратит по своему усмотрению.'},
+ {a:'Не чинить дороги в этом году',ok:true,fx:{budget:8,people:-10},set:{pot:1},v:'По закону, но народ ропщет',law:'Тратить казну провинции — право наместника. Только дожди размыли дорогу.',now:'Регион сам распределяет расходы своего бюджета, а утверждают бюджет депутаты.'}]},
+{tag:'Учение',t:'Царь предлагает школу писцов',d:'Царь пришлёт серебро на школу, если провинция добавит своё.',o:[
+ {a:'Согласиться и добавить своё серебро',ok:true,fx:{budget:-8,people:12,up:5},set:{school:1},v:'Мудро',law:'Серебро пришло на одну цель, провинция вложила свою долю. Школа построена.',now:'Это субсидия: целевые деньги центра, к которым регион добавляет свои. Образование — общая забота центра и регионов.'},
+ {a:'Отказаться: самим не хватает',ok:true,fx:{people:-8,up:-3},v:'По закону, но жаль',law:'Отказаться можно, но школы не будет.',now:'Регион вправе отказаться от субсидии, но за образование он отвечает вместе с центром.'}]},
+{tag:'Милосердие',t:'Серебро для сирот или амфитеатр?',d:'Царь прислал серебро на содержание сирот. Устроители игр просят часть на амфитеатр.',o:[
+ {a:'Построить амфитеатр на сиротское серебро',ok:false,fx:{people:4,up:-15,budget:-4},warn:true,set:{stadium:1},v:'Царь в гневе',law:'Это серебро — на царское поручение. Растрата — тяжкий проступок.',now:'Это субвенция: тратить её можно только на поручение центра, иначе это нецелевое использование.'},
+ {a:'Раздать сиротам, амфитеатр — потом',ok:true,fx:{people:6,up:4},v:'Мудро',law:'Царское поручение исполнено.',now:'Субвенцию тратят строго по назначению.'}]},
+{tag:'Монета',t:'Старейшины хотят свою монету',d:'Совет старейшин предлагает чеканить «озёрный обол».',o:[
+ {a:'Начать чеканку',ok:false,fx:{parl:5,up:-15},warn:true,v:'Царь в гневе',law:'Чеканить монету вправе только царь.',now:'Выпуск денег — дело только федерации. Своей валюты у региона быть не может.'},
+ {a:'Отказать и устроить ярмарку',ok:true,fx:{parl:-2,people:5,budget:-3},set:{bus:1,market:1},v:'Мудро',law:'Ярмарка — своё дело провинции. Потянулись караваны.',now:'Вопросы, которые Конституция не отдала центру, регион решает сам.'}]},
+{tag:'Стихия',t:'Река вышла из берегов',d:'Разлив затопил Заречье. Посмотрите на карту!',flood:1,o:[
+ {a:'Объявить бедствие и послать лодки',ok:true,fx:{people:12,budget:-8,up:6},set:{boats:1},v:'Мудро',law:'Лодки вывезли жителей, вода отступает.',now:'Режим чрезвычайной ситуации на своей территории вводят власти региона.'},
+ {a:'Объявить военное положение и запретить собрания',ok:false,fx:{up:-12,people:2},warn:true,set:{flood:1},v:'Превышение власти',law:'Такой строгий порядок вправе вводить только царь.',now:'Чрезвычайное положение с ограничением прав граждан вводится только на федеральном уровне.'},
+ {a:'Подождать',ok:true,fx:{people:-20,up:-8},set:{flood:1},v:'Позор',law:'Люди сидят на крышах.',now:'Борьба со стихийными бедствиями — общая обязанность центра и регионов.'}]},
+{tag:'Совет',t:'Старейшины не утверждают казну',d:'Совет отказывается утверждать расходы на год.',o:[
+ {a:'Уступить и учесть просьбы',ok:true,fx:{parl:15,budget:-5},v:'Мудро',law:'Договориться — часть работы наместника.',now:'Бюджет региона принимает его законодательное собрание.'},
+ {a:'Разогнать Совет',ok:false,fx:{parl:-25,up:-10},warn:true,v:'Царь в гневе',law:'Распускать Совет из-за спора о деньгах нельзя.',now:'Распустить региональный парламент можно только по основаниям из федерального закона; спор о бюджете к ним не относится.'}]}
+],
+eld:[
+{tag:'Казна города',t:'Городу нужны деньги',d:'Мостовые разбиты, фонтан пересох. Своих денег у города мало.',o:[
+ {a:'Ввести сбор с владельцев земли и домов',ok:true,fx:{budget:12,people:-5},v:'По праву города',law:'Город вправе собирать свои подати в пределах царских законов.',now:'Земельный налог и налог на имущество физических лиц — местные налоги: их ставки в пределах закона устанавливают городские депутаты.'},
+ {a:'Брать плату за въезд в город с купцов',ok:false,fx:{budget:10,people:-4,up:-14},warn:true,set:{toll:1},v:'Против закона',law:'Застава у городских ворот ломает единый рынок царства.',now:'Ни регион, ни город не могут ставить барьеры для товаров и услуг внутри страны.'}]},
+{tag:'Управа',t:'Наместник требует уволить писаря',d:'Наместник велит уволить писаря городской управы и взять на его место своего родственника.',o:[
+ {a:'Вежливо отказать: управу формирует город',ok:true,fx:{up:-6,people:6,parl:5},v:'По праву города',law:'Вольный город сам решает, кто работает в его управе.',now:'Местное самоуправление самостоятельно: губернатор не вправе приказать уволить сотрудника местной администрации.'},
+ {a:'Подчиниться, лишь бы не ссориться',ok:false,fx:{up:8,people:-10,parl:-10},warn:true,v:'Против закона',law:'Старейшина отдал права города чужому человеку — горожане возмущены.',now:'Органы местного самоуправления не входят в систему органов государственной власти и не подчиняются губернатору.'}]},
+{tag:'Улицы',t:'Темно и грязно',d:'Горожане жалуются: фонари не горят, во дворах мусор.',o:[
+ {a:'Заняться самим: фонари и уборка',ok:true,fx:{budget:-8,people:12},set:{lamps:1},v:'Мудро',law:'Город засиял огнями. Это прямое дело старейшины.',now:'Благоустройство и освещение улиц — вопросы местного значения, ими занимается муниципалитет.'},
+ {a:'Написать жалобу царю',ok:true,fx:{people:-10,up:-4},v:'Можно, но бесполезно',law:'Царь удивлён: это же городское дело.',now:'Благоустройство решает местная власть, а не федеральный центр.'}]},
+{tag:'Сход',t:'Строить ли мост?',d:'Одни горожане хотят мост через реку, другие — новый рынок. На всё денег не хватит.',o:[
+ {a:'Созвать сход и спросить горожан',ok:true,fx:{people:12,parl:5,budget:-6},set:{bridge:1},v:'Мудро',law:'Горожане выбрали мост, и строят его всем миром.',now:'Местный референдум и сход граждан — формы, в которых жители сами решают местные вопросы.'},
+ {a:'Решить самому',ok:true,fx:{people:-6,budget:-6},set:{bridge:1},v:'Можно, но обидно',law:'Мост построен, но горожане недовольны, что их не спросили.',now:'Решать вопросы местного значения жители могут и напрямую — через референдум и сходы.'}]},
+{tag:'Поручение',t:'Наместник поручает раздавать хлеб',d:'Наместник просит город раздавать хлеб беднякам от имени провинции.',o:[
+ {a:'Согласиться, если провинция пришлёт зерно и серебро',ok:true,fx:{people:10,up:6},v:'Мудро',law:'Поручение принято вместе с деньгами — так и должно быть.',now:'Органы местного самоуправления могут наделяться отдельными государственными полномочиями вместе с деньгами на их исполнение.'},
+ {a:'Раздавать на городские деньги',ok:true,fx:{people:8,budget:-14,up:4},v:'Щедро, но неразумно',law:'Казна города опустела на чужое поручение.',now:'Передавая полномочия, государство обязано передать и средства на них.'}]},
+{tag:'Суд',t:'Свой городской суд?',d:'Собрание предлагает учредить свой суд, чтобы судить по городским обычаям.',o:[
+ {a:'Учредить городской суд',ok:false,fx:{parl:6,up:-14},warn:true,v:'Против закона',law:'Суды учреждает царство, а не город.',now:'У муниципалитета не может быть своего суда: судебная система устанавливается федеральными законами, а мировые судьи — это судьи регионов.'},
+ {a:'Отправлять споры к царским судьям',ok:true,fx:{up:5,parl:-2},v:'Мудро',law:'Споры решаются по закону всего царства.',now:'Правосудие осуществляют только суды, созданные по закону.'}]}
+]};
+const HINT={farm:['Поля и оливковые рощи','Пшеница, оливки и волы — главное богатство Озёрии.'],village:['Деревня Заречье','Стоит у самой реки — в разлив её затопит первой.'],city:['Вольный город Озёрск','Горожане сами выбирают старейшину.'],admin:['Дворец наместника','Здесь правят провинцией от имени царя.'],hospital:['Храм-лечебница','Здесь лечат больных.'],factory:['Кузни и гончарни','Мастера платят подати — главный доход казны.'],school:['Школа писцов','Построена на общие деньги центра и провинции.'],stadium:['Амфитеатр','Построен на сиротское серебро. Красиво, но позорно.']};
+const BASE={budget:55,people:55,up:60,parl:60};
+let R=null,S=null;
+const card=document.getElementById('card'),hint=document.getElementById('hint');
+const clamp=v=>Math.max(0,Math.min(100,v));
+document.querySelectorAll('.hot').forEach(g=>g.addEventListener('click',e=>{e.stopPropagation();const h=HINT[g.dataset.k];if(!h)return;hint.innerHTML=`<b>${h[0]}</b>${h[1]}`;hint.classList.add('on');clearTimeout(hint._t);hint._t=setTimeout(()=>hint.classList.remove('on'),4500)}));
+function drawMap(){
+  const f=S?S.f:{},on=(id,v)=>document.getElementById(id).classList.toggle('on',!!v);
+  ['school','stadium','toll','bus','boats','flood','market','lamps','bridge'].forEach(k=>on(k,f[k]));on('potholes',f.pot);
+  const pv=S?S.people:55,n=Math.max(2,Math.round(pv/9)),mood=pv>=60?'#1f9a4c':pv>=35?'#f2b134':'#e5432b';
+  let p='';for(let i=0;i<n;i++){const x=(i%6)*14,y=Math.floor(i/6)*18;p+=`<g transform="translate(${x} ${y})"><g class="pp" style="animation-delay:${-i*.23}s"><circle cx="0" cy="0" r="4" fill="#e8b48a"/><path d="M-5 13 L-3 4 H3 L5 13Z" fill="${mood}"/></g></g>`}
+  document.getElementById('people').innerHTML=p;
+}
+function meters(){
+  const N=R?ROLES[R].names:{budget:'Казна',people:'Любовь народа',up:'Милость сверху',parl:'Совет'};
+  const v=S||BASE;
+  document.getElementById('meters').innerHTML=Object.keys(N).map(k=>`<div class="meter"><div class="row"><span>${N[k]}</span><b>${v[k]}</b></div><div class="bar"><i class="${v[k]<25?'low':''}" style="width:${v[k]}%"></i></div></div>`).join('');
+  const w=S?S.warns:0;
+  document.getElementById('w1').classList.toggle('on',w>=1);document.getElementById('w2').classList.toggle('on',w>=2);
+  document.getElementById('whoName').textContent=R?ROLES[R].name:'Выберите роль';
+  document.getElementById('warnName').textContent=R?ROLES[R].warn:'Нарушения:';
+  const L=R?SC[R].length:6,st=S?S.step:0;
+  document.getElementById('year').textContent=R?(st<L?`Решение ${st+1} из ${L}`:'Правление завершено'):'';
+  document.getElementById('dots').innerHTML=Array.from({length:L},(_,i)=>`<span class="${i<st?'done':''}"></span>`).join('');
+  drawMap();
+}
+function start(r){
+  R=r;S={...BASE,warns:0,step:0,log:[],f:{}};
+  document.querySelectorAll('.role').forEach(b=>b.classList.toggle('on',b.dataset.r===r));
+  meters();
+  const I=ROLES[r].intro;
+  card.innerHTML=`<span class="tag">Клятва</span><h2>${I[0]}</h2><p class="lead">${I[1]}</p><p class="lead">После каждого решения вы узнаете, мудро ли поступили, увидите перемены на карте и прочтёте, как похожий вопрос решается в России сегодня.</p><button class="next" id="go">Принести клятву</button>`;
+  document.getElementById('go').onclick=show;
+  document.getElementById('game').scrollIntoView({behavior:'smooth'});
+}
+function choosePrompt(){card.innerHTML=`<span class="tag">Начало</span><h2>Выберите роль наверху</h2><p class="lead">Царь правит всем царством, наместник — провинцией, старейшина — вольным городом. У каждого свои права и свои ловушки. Пройдите все три роли — вопросы у них разные.</p>`}
+function show(){
+  const s=SC[R][S.step];
+  S.f.boats=0;if(s.flood)S.f.flood=1;
+  meters();
+  card.className='card';
+  card.innerHTML=`<span class="tag">${s.tag}</span><h2>${s.t}</h2><p class="lead">${s.d}</p><div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}">${o.a}</button>`).join('')}</div>`;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=e=>choose(+b.dataset.i,e));
+}
+function coins(e){
+  const r=card.getBoundingClientRect(),x=(e&&e.clientX?e.clientX-r.left:r.width/2),y=(e&&e.clientY?e.clientY-r.top:80);
+  for(let i=0;i<14;i++){const c=document.createElement('span');c.className='coin';c.style.left=x+'px';c.style.top=y+'px';c.style.setProperty('--dx',(Math.random()*260-130)+'px');c.style.setProperty('--dy',(Math.random()*-160-20)+'px');card.appendChild(c);setTimeout(()=>c.remove(),1300)}
+}
+function choose(i,e){
+  const s=SC[R][S.step],o=s.o[i],N=ROLES[R].names;
+  for(const k in o.fx)S[k]=clamp(S[k]+o.fx[k]);
+  if(o.set)Object.assign(S.f,o.set);
+  if(o.warn)S.warns++;
+  S.log.push({t:s.t,a:o.a,ok:o.ok});
+  S.step++;meters();
+  if(s.flood&&o.set&&o.set.boats)setTimeout(()=>{S.f.flood=0;drawMap()},1600);
+  const fx=Object.entries(o.fx).map(([k,v])=>`<span class="${v<0?'neg':''}">${N[k]} ${v>0?'+':''}${v}</span>`).join('')+(o.warn?`<span class="neg">${ROLES[R].warn.replace(':','')} +1</span>`:'');
+  card.innerHTML=`<span class="stamp ${o.ok?'okst':''}">${o.ok?'ПО ЗАКОНУ':'ПРОТИВ ЗАКОНА'}</span><span class="tag">${s.tag}</span><h2>${s.t}</h2><p class="lead">Ваше решение: ${o.a.charAt(0).toLowerCase()+o.a.slice(1)}.</p><div class="verdict ${o.ok?'':'bad'}"><h3>${o.v}</h3><p>${o.law}</p><div class="today"><b>Как сегодня:</b> ${o.now}</div><div class="fx">${fx}</div></div><button class="next" id="nx">${over()?'Чем всё закончилось':'Дальше'}</button>`;
+  card.className='card '+(o.ok?'glow':'shake');
+  if(o.ok)coins(e);
+  document.getElementById('nx').onclick=()=>over()?end():show();
+}
+function over(){return S.warns>=2||S.up<=0||S.parl<=0||S.people<=0||S.budget<=0||S.step>=SC[R].length}
+function end(){
+  const N=ROLES[R].names;let h,txt;
+  if(S.warns>=2){[h,txt]=ROLES[R].over}
+  else if(S.up<=0){h=N.up+' иссякла';txt='Без поддержки сверху или снизу править невозможно. Правление окончено.'}
+  else if(S.parl<=0){h=N.parl+' против вас';txt='Собрание отказало вам в доверии.'}
+  else if(S.people<=0){h='Народ восстал';txt='Любовь народа иссякла, люди вышли на площадь.'}
+  else if(S.budget<=0){h='Казна опустела';txt='Нечем платить даже стражникам и писцам.'}
+  else{h='Правление завершено с честью';txt='Вы прошли все испытания. Летописцы запишут ваше имя золотом.'}
+  const sc=Math.max(0,Math.round((S.budget+S.people+S.up+S.parl)/4)-S.warns*15);
+  const legal=S.log.filter(x=>x.ok).length,md=[];
+  if(legal===S.log.length&&S.step>=SC[R].length)md.push('Хранитель закона');
+  if(S.people>=70)md.push('Любимец народа');
+  if(S.budget>=60)md.push('Бережливый казначей');
+  if(S.parl>=70)md.push('Мастер переговоров');
+  card.className='card glow';
+  card.innerHTML=`<span class="tag">Летопись правления</span><h2>${h}</h2><p class="lead">${txt}</p><div class="end"><div class="score">${sc}</div><p>слава правителя из 100 · решений по закону: ${legal} из ${S.log.length}</p>${md.length?`<div class="medals">${md.map((m,i)=>`<span style="animation-delay:${i*.15}s">★ ${m}</span>`).join('')}</div>`:''}<ul>${S.log.map(x=>`<li>${x.ok?'✔':'✘'} ${x.t}: ${x.a}</li>`).join('')}</ul></div><button class="next" id="again">Сыграть снова</button> <button class="next" id="other" style="background:var(--gold);color:#3a2600">Другая роль</button>`;
+  if(sc>=60)coins();
+  document.getElementById('again').onclick=()=>start(R);
+  document.getElementById('other').onclick=()=>{document.getElementById('roles').scrollIntoView({behavior:'smooth'})};
+}
+document.querySelectorAll('.role').forEach(b=>b.onclick=()=>start(b.dataset.r));
+meters();choosePrompt();
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.2});
+document.querySelectorAll('.step').forEach(s=>io.observe(s));
+
+const Q=[['Выпуск денег','c'],['Оборона страны','c'],['Внешняя политика','c'],['Областные больницы','r'],['Вывоз мусора через регионального оператора','r'],['Дороги между городами области','r'],['Благоустройство дворов и парков','m'],['Уличное освещение','m'],['Земельный налог','m']];
+const LV={c:'Центр',r:'Регион',m:'Город'},EX={c:'Решает федеральный центр.',r:'Отвечают власти региона.',m:'Дело местного самоуправления.'};
+let qr=0,qd=0;
+const qz=document.getElementById('quiz');
+qz.innerHTML=Q.map((q,i)=>`<div class="qi"><p>${q[0]}</p><div class="qb" data-i="${i}">${Object.keys(LV).map(k=>`<button data-v="${k}">${LV[k]}</button>`).join('')}</div><small id="qs${i}"></small></div>`).join('');
+qz.querySelectorAll('.qb').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(g.dataset.done)return;g.dataset.done=1;const q=Q[+g.dataset.i];qd++;
+  if(b.dataset.v===q[1]){b.classList.add('right');qr++}else{b.classList.add('wrong');g.querySelector(`[data-v="${q[1]}"]`).classList.add('right')}
+  document.getElementById('qs'+g.dataset.i).textContent=EX[q[1]];
+  document.getElementById('qscore').textContent=`Верно ${qr} из ${qd}`+(qd===Q.length?(qr>=7?' — настоящий знаток власти!':' — попробуйте ещё раз, обновив страницу.'):'');
+}));
+}
+</script>
+</body>
+</html>
